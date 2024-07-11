@@ -15,7 +15,7 @@ pin: true
 
 It is possible to perform pass-the-hash on a local windows machine in a stealthy and very stable way!
 To do so you just have to play with the windows api InitializeSecurityContext & AcceptSecurityContext, those 2 are used to perform NTLM authentication and will return an access token at the end of a successful the exchange!
-I made a [Pull request](#) to [RunasCs](https://github.com/antonioCoco/RunasCs) to add that technique!
+I made a [Pull request](https://github.com/antonioCoco/RunasCs/pull/5) to [RunasCs](https://github.com/antonioCoco/RunasCs) to add that technique!
 
 # Introduction
 
@@ -27,7 +27,7 @@ So, as I was not aware of any tool using this method to perform pass-the-hash, a
 The idea of using those APIs to perform pass-the-hash is not new, [CCob](https://x.com/_EthicalChaos_) & [S3cur3Th1sSh1t](https://x.com/ShitSecure) already got this idea back in 2021.
 However, [S3cur3Th1sSh1t](https://x.com/ShitSecure) opted for another technique to perform local pass-the-hash, you can read its post [here](https://s3cur3th1ssh1t.github.io/Named-Pipe-PTH/).
 
-I also wanted to implement that technique in the form of an exe so I decided to port it to RunasCs instead of just creating another tool to perform one specific action. You can find my token-vault bof [here](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault) and my RunasCs pull request [there](#).
+I also wanted to implement that technique in the form of an exe so I decided to port it to RunasCs instead of just creating another tool to perform one specific action. You can find my token-vault bof [here](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault) and my RunasCs pull request [there](https://github.com/antonioCoco/RunasCs/pull/5).
 
 > But what's Pass-The-Hash ? Pass-The-Hash is a very famous technique used to authenticate to a system using the NTLM protocol and a password hash instead of the password. How is that possible ? The NTLM protocol never uses the password of a user to authenticate him, it always uses its NT hash. So as the protocol uses the NT hash to authenticate users, attackers can also authenticate using the NT hash of a user. 
 {: .prompt-info }
@@ -243,7 +243,7 @@ def hmac_md5(key, data):
 NtOwfv2 = hmac_md5(nt_hash, username.toUpper() + domain)
 ```
 
-As I previously said, the server challenge is concatenated with data, this data is part of the authenticate token refered as the NTLMv2_CLIENT_CHALLENGE in the microsoft [documentation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/aee311d6-21a7-4470-92a5-c4ecb022a87b). You can find my definition of NTLMv2_CLIENT_CHALLENGE structure in my [Ntlm.h](#) project file.
+As I previously said, the server challenge is concatenated with data, this data is part of the authenticate token refered as the NTLMv2_CLIENT_CHALLENGE in the microsoft [documentation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/aee311d6-21a7-4470-92a5-c4ecb022a87b). You can find my definition of NTLMv2_CLIENT_CHALLENGE structure in my Ntlm.h project file.
 
 You can use the following code to calculate the challenge response (NtProofStr):
 ```c
@@ -352,13 +352,13 @@ if ( ! NT_SUCCESS( status = QuerySecurityContextToken( &serverCtx, &accessToken 
 
 We now have an impersonation access token for the user, so it's game over right ? Let's see!
 
-![demo pass the hash as a high integrity process]()
+![demo pass the hash as a medium integrity process](demo3.png)
 
 Hummm, as you can see, in the context of a medium integrity process, it's not really game over. We fall under the restrictions of tokens. Why we can't create a process with that token in complex topic. Again, if you want to know more about why it's not possible I suggest you read the [Windows Security Internals](https://nostarch.com/windows-security-internals) book by [James Forshaw](https://x.com/tiraniddo).
 
-A workaround for that is to impersonate the token in a thread, that can be using `--` switch with runascs.exe, however this has downsides.
+A workaround for that is to impersonate the token in a thread, that can be done using the `--remote-impersonation` switch with runascs.exe, however this has downsides and I couldn't make it for now.
 
-![demo pass the hash as a high integrity process]()
+![demo pass the hash as a medium integrity process using --remote-impersonation](demo4.png)
 
 ### As a high integrity process
 
@@ -374,7 +374,7 @@ Fortunately for us, it is possible to disable that behaviour by changing the `Lo
 
 # Conclusion
 
-This was my first post, I hope you liked it and that I managed to make this research look easy. The commands used in the demos were related to [RunasCs](https://github.com/antonioCoco/runascs) and as I'm not the owner of the project, those may change or may even never exist in the official tool! I've made a [pull request](#) and I hope [Antonio Cocomazzi](https://x.com/splinter_code) will merge it! Otherwise you will still be able to find the project in the form of a bof on my github [there](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault).
+This was my first post, I hope you liked it and that I managed to make this research look easy. The commands used in the demos were related to [RunasCs](https://github.com/antonioCoco/runascs) and as I'm not the owner of the project, those may change or may even never exist in the official tool! I've made a [pull request](https://github.com/antonioCoco/RunasCs/pull/15) and I hope [Antonio Cocomazzi](https://x.com/splinter_code) will merge it! Otherwise you will still be able to find the project in the form of a bof on my github [there](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault).
 
 # Credits
 * This research was not easy and couldn't not have done without the great explanations of the NTLM protocol by [James Forshaw](https://x.com/tiraniddo) in his [Windows Security Internals](https://nostarch.com/windows-security-internals) book. As specified in the title, the book covers Windows security internals in depth and is just amazing! If you can like windows security, I can only recommend you read that book.
