@@ -1,0 +1,10 @@
+services:
+  blog-website:
+    image: niozow.github.io:latest
+    volumes:
+      - ./:/app
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+    command: >
+      bash -c "cd /app && bundle && jekyll serve --livereload -H 0.0.0.0"
