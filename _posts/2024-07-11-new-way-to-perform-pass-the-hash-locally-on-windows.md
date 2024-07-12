@@ -36,9 +36,7 @@ I also wanted to implement that technique in the form of an exe so I decided to 
 
 First before diving into how I managed to perform pass-the-hash through the windows APIs InitializeSecurityContext & AcceptSecurityContext APIs, I will talk a bit about the NTLM protocol and how it works. If you already know how the protocol works, feel free to skip that section.
 
-![NTLM flow](ntlm-network-flow.png){: width="700" height="400" }
-
-<p style="text-align: center;">Source <a href="https://tocontactme.blogspot.com/2020/07/active-directory-concepts.html">here</a></p>
+![NTLM flow](ntlm-network-flow.png)
 
 So as shown by the image, the first step of the NTLM authentication process is that the client sends a first message called "negotiate token" to the server. This message includes the features supported by the client like which type of encoding or security it supports. The client may include the username of the user it wants to authenticate as and the name of the server but it is not mandatory.
 
