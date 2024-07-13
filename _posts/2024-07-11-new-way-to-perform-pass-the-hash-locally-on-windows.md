@@ -14,7 +14,8 @@ pin: true
 # TL;DR
 
 It is possible to perform pass-the-hash on a local windows machine in a stealthy and very stable way!
-To do so you just have to play with the windows api InitializeSecurityContext & AcceptSecurityContext, those 2 are used to perform NTLM authentication and will return an access token at the end of a successful the exchange!
+To do so, you just have to play with the windows api InitializeSecurityContext & AcceptSecurityContext.
+Those 2 APIs are used to perform NTLM authentication and will return an access token at the end of a successful the exchange!
 I made a [Pull request](https://github.com/antonioCoco/RunasCs/pull/15) to [RunasCs](https://github.com/antonioCoco/RunasCs) to add that technique!
 
 # Introduction
@@ -22,19 +23,19 @@ I made a [Pull request](https://github.com/antonioCoco/RunasCs/pull/15) to [Runa
 While reading how NTLM works thanks to [James Forshaw](https://x.com/tiraniddo)'s great [Windows Security Internals](https://nostarch.com/windows-security-internals) book.
 I got the idea of using windows APIs InitializeSecurityContext & AcceptSecurityContext to perform pass-the-hash.
 [James Forshaw](https://x.com/tiraniddo) explained really well the whole process of using those APIs (using powershell) to complete a NTLM exchange and get an access token at the end.
-So, as I was not aware of any tool using this method to perform pass-the-hash, and I that I wanted to code something related to NTLM to make sure I understood the protocol clearly, I decided to develop a tool to do this! As I also wanted to learn more about Windows Access Tokens better I decided to code a token vault BOF and originally implemented that technique within that BOF.
+So, as I was not aware of any tool using this method to perform pass-the-hash and that I wanted to code something related to NTLM to make sure I understood the protocol clearly, I decided to develop a tool to do this! As I also wanted to learn more about Windows Access Tokens better I decided to code a token vault BOF and originally implemented that technique within that BOF.
 
 The idea of using those APIs to perform pass-the-hash is not new, [CCob](https://x.com/_EthicalChaos_) & [S3cur3Th1sSh1t](https://x.com/ShitSecure) already got this idea back in 2021.
 However, [S3cur3Th1sSh1t](https://x.com/ShitSecure) opted for another technique to perform local pass-the-hash, you can read its post [here](https://s3cur3th1ssh1t.github.io/Named-Pipe-PTH/).
 
-I also wanted to implement that technique in the form of an exe so I decided to port it to RunasCs instead of just creating another tool to perform one specific action. You can find my token-vault bof [here](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault) and my RunasCs pull request [there](https://github.com/antonioCoco/RunasCs/pull/15).
+I also wanted to implement that technique in the form of an exe, so I decided to port it to RunasCs instead of just creating another tool to perform one specific action. You can find my token-vault bof [here](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault) and my RunasCs pull request [there](https://github.com/antonioCoco/RunasCs/pull/15).
 
-> But what's Pass-The-Hash ? Pass-The-Hash is a very famous technique used to authenticate to a system using the NTLM protocol and a password hash instead of the password. How is that possible ? The NTLM protocol never uses the password of a user to authenticate him, it always uses its NT hash. So as the protocol uses the NT hash to authenticate users, attackers can also authenticate using the NT hash of a user. 
+> But what's Pass-The-Hash ? Pass-The-Hash is a very famous technique used to authenticate to a system using the NTLM protocol and a password hash instead of a password. How is that possible ? The NTLM protocol never uses the password of a user to authenticate him, it always uses its NT hash. So as the protocol uses the NT hash to authenticate users, attackers can also authenticate using the NT hash of a user. 
 {: .prompt-info }
 
 # NTLM crash course
 
-First before diving into how I managed to perform pass-the-hash through the windows APIs InitializeSecurityContext & AcceptSecurityContext APIs, I will talk a bit about the NTLM protocol and how it works. If you already know how the protocol works, feel free to skip that section.
+First before diving into how I managed to perform pass-the-hash through the windows APIs InitializeSecurityContext & AcceptSecurityContext, I will talk a bit about the NTLM protocol and how it works. If you already know how the protocol works, feel free to skip that section.
 
 ![NTLM flow](ntlm-network-flow.png)
 
@@ -63,7 +64,7 @@ We can see that the NTLM messages are exchanged by the client and server through
 
 ## Create the negotiate token 
 
-To create the negotiate we can call the secur32!InitializeSecurityContext function, its prototype is the following:
+To create the negotiate token, we can call the secur32!InitializeSecurityContext function, its prototype is the following:
 ```c
 SECURITY_STATUS InitializeSecurityContextW(
 	IN PCredHandle                 phCredential,
@@ -85,11 +86,11 @@ The documentation for the NTLM parameters of this function can be found [here](h
 
 The **first parameter** of this function is a credential handle obtained through the secur32!AcquireCredentialsHandle windows API.
 
-The **phContext** parameter is used the context of the NTLM exchange, think of it as the id of the NTLM exchange (just like a session id in web), it is used by the client or server to know at what stage of the exchange we are at.
+The **phContext** parameter is used as the context of the NTLM exchange, think of it as the id of the NTLM exchange (just like a session id in web), it is used by the client or server to know at what stage of the exchange we are at.
 
 **pInput** is used to specify the previous token of the exchange, in our case, as we want to get the negotiate token, and that this one is the first token, we shouldn't specify anything in that field.
 
-**phNewContext** and **pOutput** are used to get the new context, and the next token (in our case the challenge token).
+**phNewContext** and **pOutput** are used to get the new context and the next token (the challenge token in our case).
 
 Those were the main parameters, you can read the documentation to know more about the others.
 
@@ -161,7 +162,7 @@ The bytes for the **negotiate token** are located in negotiateToken.pvBuffer.
 
 ## Create the challenge token
 
-You can then pass the negotiate token to the secur32!AcceptSecurityContext function, that should give you an authenticate token. As calling this functions is not very different from calling secur32!InitializeSecurityContext to get a negotiate token, I will leave you with the [documentation](https://learn.microsoft.com/en-us/windows/win32/secauthn/acceptsecuritycontext--ntlm) if you want to know more.
+You can then pass the negotiate token to the secur32!AcceptSecurityContext function, that should give you an authenticate token. As calling this function is not very different from calling secur32!InitializeSecurityContext to get a negotiate token, I will leave you with the [documentation](https://learn.microsoft.com/en-us/windows/win32/secauthn/acceptsecuritycontext--ntlm) if you want to know more.
 
 ```c
 SECURITY_STATUS status          = { 0 };
@@ -220,7 +221,7 @@ if ( ! NT_SUCCESS( status = AcceptSecurityContext(
 ## Create the authenticate token
 
 Now comes the fun part, because we did not specify the password in the `SEC_WINNT_AUTH_IDENTITY_W` structure (back when we were creating the negotiate token), the **authenticate token** that will be generated by calling the secur32!InitializeSecurityContext function will be invalid.
-All fields not related to the user's NT hash should be good but not the ones related to it. So, in order to make that **authenticate token** valid we will have to modify the following fields:
+All fields not related to the user's NT hash should be good but not the ones related to it. So, in order to make that **authenticate token** valid, we will have to modify the following fields:
 * The NT challenge response (NtProofStr)
 * The Message Integrity Check (MIC).
 
@@ -238,10 +239,10 @@ The NtOwfv2 key is calculated using the NT hash of the user, its username in upp
 def hmac_md5(key, data):
 	pass
 
-NtOwfv2 = hmac_md5(nt_hash, username.toUpper() + domain)
+NtOwfv2 = hmac_md5(nt_hash, username.upper() + domain)
 ```
 
-As I previously said, the server challenge is concatenated with data, this data is part of the authenticate token refered as the NTLMv2_CLIENT_CHALLENGE in the microsoft [documentation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/aee311d6-21a7-4470-92a5-c4ecb022a87b). You can find my definition of NTLMv2_CLIENT_CHALLENGE structure in my Ntlm.h project file.
+As I previously said, the server challenge is concatenated with data, this data is part of the authenticate token and refered as the NTLMv2_CLIENT_CHALLENGE in the microsoft [documentation](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/aee311d6-21a7-4470-92a5-c4ecb022a87b). You can find my definition of NTLMv2_CLIENT_CHALLENGE structure in my Ntlm.h project file.
 
 You can use the following code to calculate the challenge response (NtProofStr):
 ```c
@@ -261,7 +262,7 @@ memcopy( buffer + 8, ntlmv2ClientChallenge, ntlmv2ClientChallengeSize );
 hmac_md5( buffer, 8 + ntlmv2ClientChallengeSize, ntOwfv2, 16, ntProofStr );
 ```
 
-Now what we have calculated the NtProofStr we have to find the NtProofStr bytes in the generated **authenticate token** and overwrite it. Luckily, the structure that the authenticate token follows is documentated by Microsoft [here](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/033d32cc-88f9-4483-9bf2-b273055038ce). I translated it into a C structure and just had to cast the byte array to that structure to easily overwite the NtProofStr:
+Now what we have calculated the NtProofStr, we have to find the NtProofStr bytes in the generated **authenticate token** and overwrite those. Luckily, the structure that the authenticate token follows is documentated by Microsoft [here](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/033d32cc-88f9-4483-9bf2-b273055038ce). I translated it into a C structure and just had to cast the byte array to that structure to easily overwite the NtProofStr:
 ```c
 PAUTHENTICATE_TOKEN      forgedAuthToken       = authToken->pvBuffer;
 PNT_CHALLENGE_RESPONSE   ntChallengeResponse   = ( ( PVOID ) ( forgedAuthToken ) ) + forgedAuthToken->NtChallengeResponseFields.NtChallengeResponseBufferOffset;
@@ -271,7 +272,7 @@ memcopy( ntChallengeResponse->NtProofStr, ntProofStr, 16 );
 
 ### Calculate the Message Integrity Check (MIC)
 
-The final thing to do to make that authenticate token valid is to overwrite the Message Integrity Check (MIC). The MIC is a stream of 16 bytes that proves that none of the messages have been tempered. Just like before it is calculated using HMAC-MD5. To calculate the MIC, first a session key is calculated and it is then used as a key to sign the 3 tokens. I think it is easier to explain this with code, so here is the code to calculate the mic:
+The final thing to do to make that authenticate token valid is to overwrite the Message Integrity Check (MIC). The MIC is a stream of 16 bytes that proves that none of the messages have been tempered. Just like before, it is calculated using HMAC-MD5. To calculate the MIC, first a session key is calculated and it is then used as a key to sign the 3 tokens. I think it is easier to explain this with code, so here is the code to calculate the mic:
 
 ```c
 BYTE  sessionKey[ 16 ] = { 0 };
@@ -354,7 +355,7 @@ We now have an impersonation access token for the user, so it's game over right 
 
 Hummm, as you can see, in the context of a medium integrity process, it's not really game over. We fall under the restrictions of tokens. Why we can't create a process with that token in complex topic. Again, if you want to know more about why it's not possible I suggest you read the [Windows Security Internals](https://nostarch.com/windows-security-internals) book by [James Forshaw](https://x.com/tiraniddo).
 
-A workaround for that is to impersonate the token in a thread, that can be done using the `--remote-impersonation` switch with runascs.exe, however this has downsides and I couldn't make it for now.
+A workaround for that is to impersonate the token in a thread, that can be done using the `--remote-impersonation` switch with runascs.exe, however this has downsides and I couldn't make it work for now.
 
 ![demo pass the hash as a medium integrity process using --remote-impersonation](demo4.png)
 
@@ -366,11 +367,11 @@ Let's now see in the context of a high integrity process:
 
 It may seems like it is working perfectly, however the `user1` user is a member of the BUILTIN\Administrators group but does not have the associated privileges. This is because Windows filters the tokens of **local users** that are part of the BUILTIN\Administrators group, when those users try to authenticate locally using NTLM.
 
-Fortunately for us, it is possible to disable that behaviour by changing the `LocalAccountTokenFilterPolicy` property of the `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` registry key to `1`. You can do this by using the `--disable-token-filtering` switch with RunasCs. Again, this workaround is not my finding, it is [James Forshaw](https://x.com/tiraniddo)'s finding, credits go to him.
+Fortunately for us, it is possible to disable that behaviour by changing the `LocalAccountTokenFilterPolicy` property of the `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` registry key to `1`. You can do this by using the `--disable-token-filtering` switch in RunasCs. Again, this workaround is not my finding, it is [James Forshaw](https://x.com/tiraniddo)'s finding, credits go to him.
 
 ![demo pass the hash as a high integrity process and disabling token filtering](demo2.png)
 
-> The technique works quite well, however there is a downside that I did not mention: the returned token is a network logon and so it can't be used to access other machines over the network.
+> The technique works quite well, however there is a downside that I did not mention: the returned token is a network logon type token and so it can't be used to access other machines over the network.
 {: .prompt-warning}
 
 # Conclusion
@@ -378,4 +379,4 @@ Fortunately for us, it is possible to disable that behaviour by changing the `Lo
 This was my first post, I hope you liked it and that I managed to make this research look easy. The commands used in the demos were related to [RunasCs](https://github.com/antonioCoco/runascs) and as I'm not the owner of the project, those may change or may even never exist in the official tool! I've made a [pull request](https://github.com/antonioCoco/RunasCs/pull/15) and I hope [Antonio Cocomazzi](https://x.com/splinter_code) will merge it! Otherwise you will still be able to find the project in the form of a bof on my github [there](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault).
 
 # Credits
-* This research was not easy and couldn't not have been done without the great explanations of the NTLM protocol by [James Forshaw](https://x.com/tiraniddo) in his [Windows Security Internals](https://nostarch.com/windows-security-internals) book. As specified in the title, the book covers Windows security internals in depth and is just amazing! If you like windows security, I can only recommend you read that book.
+* This research was not easy and could not have been done without the great explanations of the NTLM protocol by [James Forshaw](https://x.com/tiraniddo) in his [Windows Security Internals](https://nostarch.com/windows-security-internals) book. As specified in the title, the book covers Windows security internals in depth and is just amazing! If you like windows security, I can only recommend you read that book.
