@@ -370,6 +370,9 @@ Fortunately for us, it is possible to disable that behaviour by changing the `Lo
 
 ![demo pass the hash as a high integrity process and disabling token filtering](demo2.png)
 
+> The technique works quite well, however there is a downside that I did not mention: the returned token is a network logon and so it can't be used to access other machines over the network.
+{: .prompt-warning}
+
 # Conclusion
 
 This was my first post, I hope you liked it and that I managed to make this research look easy. The commands used in the demos were related to [RunasCs](https://github.com/antonioCoco/runascs) and as I'm not the owner of the project, those may change or may even never exist in the official tool! I've made a [pull request](https://github.com/antonioCoco/RunasCs/pull/15) and I hope [Antonio Cocomazzi](https://x.com/splinter_code) will merge it! Otherwise you will still be able to find the project in the form of a bof on my github [there](https://github.com/NioZow/bof-collection/tree/token-vault/token-vault).
