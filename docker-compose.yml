@@ -1,5 +1,8 @@
 services:
   blog-website:
+    build:
+      dockerfile: Dockerfile
+      context: .
     image: niozow.github.io:latest
     volumes:
       - ./:/app
