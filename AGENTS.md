@@ -1,24 +1,17 @@
-# Agent Guidelines for NioZow.github.io
+<!-- BEGIN:nextjs-agent-rules -->
 
-This document outlines essential commands and style guidelines for agents operating within this repository.
+## This is NOT the Next.js you know
 
-## Commands
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-*   **Build**: `bundle exec jekyll b`
-*   **Test**: `bundle exec htmlproofer _site` (Runs all site tests; no specific single test command identified.)
-*   **Lint**: No explicit linting command is configured.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-## Code Style Guidelines
+<!-- END:nextjs-agent-rules -->
 
-*   **Character Set**: UTF-8
-*   **Indentation**: 2 spaces
-*   **Whitespace**: Trim trailing whitespace (except in Markdown files)
-*   **Line Endings**: Unix-style (LF)
-*   **Final Newline**: Insert a final newline at the end of files
-*   **Quotes**:
-    *   JavaScript, CSS, SCSS: Single quotes
-    *   YAML: Double quotes
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-## AI-Specific Rules
+## Next.js upgrade reminders
 
-No specific Cursor or Copilot rules were found in the repository.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

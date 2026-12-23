@@ -1,0 +1,740 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/*  Every color is a variable so both themes stay in sync. Pairs are checked  */
+/*  for WCAG AA (4.5:1 for text) against their background.                    */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+  --bg: #fafaf9;
+  --bg-elevated: #ffffff;
+  --surface: #f4f3f1;
+  --surface-hover: #eceae7;
+  --border: #e5e3e0;
+  --border-strong: #d3d0cb;
+  --fg: #0c0a09;
+  --fg-muted: #57534e;
+  --fg-subtle: #6b6560;
+  --accent: #c81e1e; /* text and links, 5.5:1 on --bg */
+  --accent-solid: #dc2626; /* backgrounds behind white text, 4.8:1 */
+  --accent-soft: rgb(220 38 38 / 0.08);
+  --accent-ring: rgb(220 38 38 / 0.35);
+  --glow: rgb(239 68 68 / 0.18);
+  --code-bg: #f7f6f4;
+  --code-highlight: rgb(220 38 38 / 0.07);
+  --grid-line: rgb(12 10 9 / 0.05);
+  --shadow: 0 1px 2px rgb(12 10 9 / 0.04), 0 8px 24px -12px rgb(12 10 9 / 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-elevated: #0f0f12;
+  --surface: #141418;
+  --surface-hover: #1b1b20;
+  --border: #232329;
+  --border-strong: #34343c;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #8b8b94;
+  --accent: #ff4d4d; /* 6.1:1 on --bg */
+  --accent-solid: #dc2626;
+  --accent-soft: rgb(255 77 77 / 0.1);
+  --accent-ring: rgb(255 77 77 / 0.45);
+  --glow: rgb(239 68 68 / 0.22);
+  --code-bg: #0d0d10;
+  --code-highlight: rgb(255 77 77 / 0.09);
+  --grid-line: rgb(255 255 255 / 0.04);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-solid);
+    color: #fff;
+  }
+
+  :where(h1, h2, h3).font-display,
+  .font-display {
+    font-optical-sizing: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Decorative backgrounds                                                    */
+/* -------------------------------------------------------------------------- */
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+@utility bg-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    var(--glow),
+    transparent 70%
+  );
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, var(--fg) 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Entrance animation, CSS only so content is visible without JavaScript. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-linked reveal where supported; elsewhere items are simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reading progress bar driven by scroll position, no JavaScript. */
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .reading-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .reading-progress {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Prose: the article typography                                             */
+/* -------------------------------------------------------------------------- */
+
+.prose {
+  --prose-body: color-mix(in oklab, var(--fg) 86%, var(--bg));
+  color: var(--prose-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 70ch;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .prose {
+    font-size: 1.125rem;
+  }
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :where(p, ul, ol, blockquote, table, details, figure, pre, hr) {
+  margin-block: 1.5em;
+}
+
+/* Headings */
+.prose :where(h2, h3, h4) {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variation-settings: "wdth" 92;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+  text-wrap: balance;
+}
+.prose h2 {
+  font-size: 1.6em;
+  margin-top: 2.4em;
+  margin-bottom: 0.7em;
+  padding-top: 0.4em;
+}
+.prose h3 {
+  font-size: 1.25em;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+}
+.prose h4 {
+  font-size: 1.05em;
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+}
+
+.prose .heading-anchor {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+.prose .heading-anchor::before {
+  content: "#";
+  position: absolute;
+  left: -1.1em;
+  color: var(--accent);
+  opacity: 0;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+.prose :where(h2, h3, h4):hover .heading-anchor::before,
+.prose .heading-anchor:focus-visible::before {
+  opacity: 1;
+}
+
+/* Paragraph-level text */
+.prose a:not(.heading-anchor) {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.15s,
+    text-decoration-thickness 0.15s;
+}
+.prose a:not(.heading-anchor):hover {
+  color: var(--accent);
+  text-decoration-thickness: 2.5px;
+}
+.prose strong {
+  color: var(--fg);
+  font-weight: 650;
+}
+.prose em {
+  font-style: italic;
+}
+.prose del {
+  color: var(--fg-subtle);
+}
+.prose mark {
+  background: var(--accent-soft);
+  color: var(--fg);
+  padding: 0.05em 0.25em;
+  border-radius: 0.25em;
+}
+.prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  padding: 0.15em 0.45em;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 0.35em;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+/* Lead paragraph */
+.prose > p:first-of-type {
+  font-size: 1.12em;
+  color: var(--fg);
+}
+
+/* Lists */
+.prose :where(ul, ol) {
+  padding-left: 1.5em;
+}
+.prose ul {
+  list-style: none;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.75em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose ol > li::marker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.prose li {
+  margin-block: 0.45em;
+  padding-left: 0.25em;
+}
+.prose li > :where(ul, ol) {
+  margin-block: 0.45em;
+}
+
+/* GFM task lists */
+.prose ul.contains-task-list {
+  padding-left: 0.25em;
+}
+.prose li.task-list-item::before {
+  display: none;
+}
+.prose li.task-list-item input[type="checkbox"] {
+  accent-color: var(--accent-solid);
+  margin-right: 0.6em;
+  transform: translateY(0.1em) scale(1.15);
+}
+
+/* Blockquote */
+.prose blockquote {
+  position: relative;
+  padding: 0.9em 1.4em;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-soft), transparent 80%);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--fg);
+  font-size: 1.05em;
+}
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal rule */
+.prose hr {
+  border: 0;
+  height: 1px;
+  margin-block: 3.5em;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  overflow: visible;
+  position: relative;
+}
+.prose hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+/* Images and figures */
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+}
+.prose figure:not([data-rehype-pretty-code-figure]) figcaption {
+  margin-top: 0.75em;
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--fg-subtle);
+}
+
+/* Tables (wrapped in .table-wrap by mdx-components for horizontal scroll) */
+.prose .table-wrap {
+  margin-block: 1.75em;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+.prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.prose :where(th, td) {
+  padding: 0.7em 1em;
+}
+.prose tbody tr + tr td {
+  border-top: 1px solid var(--border);
+}
+.prose tbody tr:hover td {
+  background: var(--surface);
+}
+
+/* Details / summary */
+.prose details {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 0.75em 1.1em;
+  background: var(--bg-elevated);
+}
+.prose summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+.prose details[open] summary {
+  margin-bottom: 0.5em;
+}
+
+/* Footnotes (remark-gfm) */
+.prose .footnotes {
+  margin-top: 4em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  font-size: 0.875em;
+  color: var(--fg-muted);
+}
+.prose .footnotes h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fg-subtle);
+  margin-top: 0;
+  padding-top: 0;
+}
+.prose [data-footnote-ref] {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  text-decoration: none !important;
+  color: var(--accent) !important;
+  margin-left: 0.1em;
+}
+.prose .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Code                                                                      */
+/* -------------------------------------------------------------------------- */
+
+/* Inline code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.4em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  white-space: break-spaces;
+}
+.prose a > code {
+  color: inherit;
+}
+
+/* rehype-pretty-code: dual light/dark theme via CSS variables */
+.prose [data-rehype-pretty-code-figure] {
+  position: relative;
+  margin-block: 1.75em;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--code-bg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.prose [data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  padding-block: 1.1em;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.prose [data-rehype-pretty-code-figure] code {
+  display: grid;
+  min-width: 100%;
+  font-family: var(--font-mono);
+  font-variant-ligatures: contextual;
+}
+
+.prose [data-rehype-pretty-code-figure] [data-line] {
+  padding-inline: 1.25rem;
+  border-left: 2px solid transparent;
+}
+
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+.dark code[data-theme*=" "],
+.dark code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+
+/* File title bar: ```ts title="file.ts" */
+.prose [data-rehype-pretty-code-title] {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.prose [data-rehype-pretty-code-title]::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow:
+    1em 0 0 var(--border-strong),
+    2em 0 0 var(--border-strong);
+  margin-right: 2.2em;
+}
+
+/* Language badge */
+.prose [data-rehype-pretty-code-figure] pre[data-language]::before {
+  content: attr(data-language);
+  position: absolute;
+  right: 3.4rem;
+  top: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-subtle);
+  pointer-events: none;
+}
+.prose [data-rehype-pretty-code-title] + pre[data-language]::before,
+.prose pre[data-language="plaintext"]::before {
+  display: none;
+}
+
+/* Line numbers: ```ts showLineNumbers */
+.prose code[data-line-numbers] {
+  counter-reset: line;
+}
+.prose code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--fg-subtle);
+  opacity: 0.6;
+}
+
+/* Highlighted lines and words: ```ts {2-3} /word/ */
+.prose [data-highlighted-line] {
+  background: var(--code-highlight);
+  border-left-color: var(--accent) !important;
+}
+.prose [data-highlighted-chars] {
+  background: var(--code-highlight);
+  box-shadow: 0 0 0 1px var(--accent-ring);
+  border-radius: 0.3em;
+  padding: 0.1em 0.2em;
+}
+
+/* Inline highlighted code: `code{:ts}` */
+.prose [data-rehype-pretty-code-figure]:not(:has(pre)) {
+  display: inline;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Hero motion                                                               */
+/* -------------------------------------------------------------------------- */
+
+/* Letters of the display name: weight and width come from CSS variables that
+   the pointer updates. On load each letter "inflates" from thin and narrow. */
+.morph-letter {
+  display: inline-block;
+  font-variation-settings:
+    "wght" var(--wght, 760),
+    "wdth" var(--wdth, 100);
+  transition: font-variation-settings 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: inflate 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+
+@keyframes inflate {
+  from {
+    font-variation-settings:
+      "wght" 200,
+      "wdth" 75;
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.ring-spin {
+  animation: spin-slow 18s linear infinite;
+}
+.bob {
+  animation: bob 6s ease-in-out infinite;
+}
+
+/* Underline that draws itself under section titles when they scroll in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-line {
+      animation: grow-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+      transform-origin: left;
+    }
+    @keyframes grow-line {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+}
+
+/* Slightly condensed display headings (Bricolage Grotesque width axis). */
+@utility font-condensed {
+  font-variation-settings: "wdth" 88;
+}
+
+/* Caption under an image: <p className="caption">…</p> */
+.prose .caption {
+  margin-top: -0.75em;
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--fg-subtle);
+}
+
+/* Portfolio timeline: outlined years that turn red while their group is hovered. */
+.timeline-year {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+  transition:
+    color 300ms ease,
+    -webkit-text-stroke-color 300ms ease,
+    text-shadow 300ms ease;
+}
+.timeline-year-group:hover .timeline-year,
+.timeline-year-group:focus-within .timeline-year {
+  color: color-mix(in oklab, var(--accent) 14%, transparent);
+  -webkit-text-stroke-color: var(--accent);
+  text-shadow: 0 0 32px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-year {
+    transition: none;
+  }
+}
