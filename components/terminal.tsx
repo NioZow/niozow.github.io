@@ -122,7 +122,7 @@ function at(ms: number) {
 export function IdSession({ delay = 150, className = "" }: { delay?: number; className?: string }) {
   const printed = typedAt("id", delay) + 200;
   return (
-    <Replay duration={printed} className={`space-y-1 ${className}`}>
+    <Replay className={`space-y-1 ${className}`}>
       <Prompt command="id" delay={delay} />
       <div className="line-in" style={at(printed)}>
         <IdOutput />
@@ -160,7 +160,7 @@ export function Fastfetch({
 
   return (
     <TerminalWindow>
-      <Replay duration={outputAt + lastLine * LINE_MS} className="space-y-4">
+      <Replay className="space-y-4">
         <Prompt command="fastfetch" />
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
           {/* fastfetch prints the distro logo here; this distro's logo is Tux. */}

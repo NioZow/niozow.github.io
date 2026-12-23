@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-import { CHAR_MS, HOLD_MS, TYPE_DELAY_MS } from "@/lib/typing";
+import { CHAR_MS, CYCLE_MS, TYPE_DELAY_MS } from "@/lib/typing";
 
 /** Inside a Replay the replay drives the loop, so Typed doesn't loop on its own. */
 const InReplay = createContext(false);
@@ -40,39 +40,42 @@ function useWhenVisible(ref: React.RefObject<HTMLElement | null>, onVisible?: ()
 }
 
 /**
- * A command that types itself out (see .typed in globals.css), stays a moment,
- * clears at once and types again. The first run is pure CSS, so it works
+ * Counts runs: the first starts once the element is in view, then a new one
+ * every CYCLE_MS. Remounting on each run (key={run}) clears the content at
+ * once and restarts its CSS animations.
+ */
+function useCycle(ref: React.RefObject<HTMLElement | null>, enabled = true) {
+  const [run, setRun] = useState(0);
+  const [started, setStarted] = useState(false);
+  const start = useCallback(() => setStarted(true), []);
+  useWhenVisible(ref, start, enabled);
+
+  useEffect(() => {
+    if (!started || prefersReducedMotion()) return;
+    const id = setTimeout(() => setRun((r) => r + 1), CYCLE_MS);
+    return () => clearTimeout(id);
+  }, [started, run]);
+
+  return run;
+}
+
+/**
+ * A command that types itself out (see .typed in globals.css), then clears at
+ * once and types again every CYCLE_MS. The first run is pure CSS, so it works
  * without JavaScript; the loop needs it.
  */
 export function Typed({ text, delay = TYPE_DELAY_MS }: { text: string; delay?: number }) {
   const inReplay = useContext(InReplay);
   const ref = useRef<HTMLSpanElement>(null);
-  const [run, setRun] = useState(0);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useWhenVisible(ref, undefined, !inReplay);
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  // Inside a Replay, the replay remounts this span, so it doesn't cycle on its own.
+  const run = useCycle(ref, !inReplay);
 
   return (
     <span
-      // A new key remounts the span: the text clears and the animation starts over.
       key={run}
       ref={ref}
       className="typed"
-      style={
-        {
-          "--n": text.length,
-          "--char": `${CHAR_MS}ms`,
-          // Later runs start almost at once after the clear.
-          "--delay": `${run === 0 ? delay : 250}ms`,
-        } as React.CSSProperties
-      }
-      onAnimationEnd={(event) => {
-        if (inReplay || event.target !== event.currentTarget || prefersReducedMotion()) return;
-        timer.current = setTimeout(() => setRun((r) => r + 1), HOLD_MS);
-      }}
+      style={{ "--n": text.length, "--char": `${CHAR_MS}ms`, "--delay": `${delay}ms` } as React.CSSProperties}
     >
       {text}
     </span>
@@ -80,36 +83,17 @@ export function Typed({ text, delay = TYPE_DELAY_MS }: { text: string; delay?: n
 }
 
 /**
- * Replays a little terminal session: everything inside clears at once, then the
- * commands type and the output prints again (`.typed` and `.line-in` children).
- * `duration` is how long one run takes before the hold.
+ * Replays a little terminal session every CYCLE_MS: everything inside clears at
+ * once, then the commands type and the output prints again (`.typed` and
+ * `.line-in` children).
  */
-export function Replay({
-  children,
-  duration,
-  className = "",
-}: {
-  children: React.ReactNode;
-  duration: number;
-  className?: string;
-}) {
+export function Replay({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [run, setRun] = useState(0);
-
-  const [started, setStarted] = useState(false);
-  const start = useCallback(() => setStarted(true), []);
-  useWhenVisible(ref, start);
-
-  useEffect(() => {
-    if (!started || prefersReducedMotion()) return;
-    const id = setTimeout(() => setRun((r) => r + 1), duration + HOLD_MS);
-    return () => clearTimeout(id);
-  }, [started, run, duration]);
+  const run = useCycle(ref);
 
   return (
     <InReplay.Provider value>
       <div ref={ref} className="replay">
-        {/* A new key remounts the session, which restarts every animation in it. */}
         <div key={run} className={className}>
           {children}
         </div>

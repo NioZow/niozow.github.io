@@ -4,8 +4,12 @@
 export const CHAR_MS = 55;
 /** Time between two printed output lines. */
 export const LINE_MS = 60;
-/** How long a finished command or session stays on screen before it starts over. */
-export const HOLD_MS = 4500;
+/**
+ * One full turn of the red ring around Tux (components/mascot.tsx). Every
+ * command and terminal session starts over once per turn, so the fastfetch
+ * replays exactly when its avatar's ring comes back to the start.
+ */
+export const CYCLE_MS = 18000;
 /** Pause before a command starts typing. */
 export const TYPE_DELAY_MS = 150;
 

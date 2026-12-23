@@ -2,6 +2,7 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { MASCOT } from "@/lib/assets";
+import { CYCLE_MS } from "@/lib/typing";
 
 /** Tux in a slowly turning red ring; tilts toward the pointer. */
 export function Mascot({
@@ -40,6 +41,8 @@ export function Mascot({
       {/* Turning ring */}
       <div
         aria-hidden
+        // One turn per CYCLE_MS: the fastfetch card replays each time the ring is back at the top.
+        style={{ animationDuration: `${CYCLE_MS}ms` }}
         className="ring-spin absolute inset-0 rounded-full p-px [background:conic-gradient(from_0deg,transparent_0deg,var(--accent)_70deg,transparent_140deg,transparent_220deg,var(--border-strong)_290deg,transparent_360deg)] [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1px))]"
       />
       {/* Dashed inner orbit */}
