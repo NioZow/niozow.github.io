@@ -14,13 +14,13 @@ type Props = {
   label: string;
 };
 
-/** The same page in another language; a post with no page there goes to that language's blog list. */
+/** The same page in another language; a post with no page there goes to that language's posts list. */
 function targetPath(pathname: string, from: Locale, to: Locale, slugIndex: Props["slugIndex"]) {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] !== from) return `/${to}/`;
   parts[0] = to;
-  if (parts[1] === "blog" && parts[2] && !slugIndex[to].includes(parts[2])) {
-    return `/${to}/blog/`;
+  if (parts[1] === "posts" && parts[2] && !slugIndex[to].includes(parts[2])) {
+    return `/${to}/posts/`;
   }
   return `/${parts.join("/")}/`;
 }

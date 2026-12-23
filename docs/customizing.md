@@ -7,25 +7,27 @@ app/
   (root)/            "/" — picks a language and redirects to /en/ or /fr/
   [lang]/            every real page, once per language
     page.tsx           home
-    blog/              post list and post pages
-    projects/          portfolio
-    about/
+    posts/             post list and post pages (/en/posts/…)
+    whoami/            bio, fastfetch, contact, projects and timeline
     feed.xml/          RSS feed per language
-  global-not-found.tsx 404 page, in both languages
+  global-not-found.tsx 404 page (English only, like every error page)
+  global-error.tsx, [lang]/error.tsx, [lang]/not-found.tsx  other error pages
   sitemap.ts, robots.ts
   globals.css        colors, prose (article) styles, code styles, animations
 components/          header, footer, cards, timeline, table of contents…
 components/mdx/      code block with copy button, callouts
+components/error-screen.tsx  the look and text of every error page
 content/
-  blog/en, blog/fr   posts (see writing.md)
+  posts/en, posts/fr posts (see writing.md)
   portfolio.ts       timeline and projects
+  whoami.ts          shell prompt, `id` output and the fastfetch card
   external.ts        posts published on other sites
 i18n/
   en.ts, fr.ts       all interface text
 lib/
   site.ts            domain, name, social links
   posts.ts           finds posts, sorts them, hides drafts
-  entries.ts         merges posts and external posts for blog lists
+  entries.ts         merges posts and external posts for post lists
 assets/              original mascot image
 scripts/images.mjs   makes the mascot's web sizes (`just images`)
 flake.nix, nix/      Nix dev shell and build (see development.md)
@@ -37,7 +39,17 @@ mdx-components.tsx   how markdown elements render
 ## Your text
 
 - **Bio, tagline, page intros**: `i18n/en.ts` and `i18n/fr.ts`. The French file is typed against the English one, so a missing or misspelled key fails the build.
-- **Name, domain, social links**: `lib/site.ts`. The footer, home and about page use these links.
+- **Name, domain, social links**: `lib/site.ts`. The footer, home and whoami page use these links.
+
+## whoami and the terminal bits
+
+`/whoami/` is the about page and the portfolio in one. It and the home page print a few fake shell commands, all set in `content/whoami.ts`:
+
+- `shell`: the `noah@nioz` in every prompt.
+- `id`: the uid and groups `id` prints.
+- `fastfetch`: the card's rows, your setup and interests. A value is a plain string, or `{ en, fr }` when it needs translating. `Uptime` (years since your first timeline or project year) and `Packages` (post and project counts) are computed. The WM row is a **placeholder**.
+
+The commands shown next to section titles (`ls -t ~/posts`, `history`…) are the `command` props in `app/[lang]/page.tsx` and `app/[lang]/whoami/page.tsx`.
 
 ## Portfolio
 
@@ -71,7 +83,7 @@ Everything is in `content/portfolio.ts`. The entries there now are **placeholder
 }
 ```
 
-The stats on the portfolio page (years, projects, technologies) are computed from this file.
+The stats on the whoami page (years, projects, technologies) are computed from this file.
 
 ## Colors
 

@@ -3,15 +3,13 @@ import type { Dictionary } from "./en";
 // Typed against the English dictionary: a missing or extra key fails the build.
 export const fr: Dictionary = {
   meta: {
-    title: "NioZ — Blog & Portfolio",
     description:
       "Articles, projets et notes de Noah (NioZ). Description provisoire : à remplacer dans i18n/fr.ts.",
   },
   nav: {
     home: "Accueil",
-    blog: "Blog",
-    projects: "Portfolio",
-    about: "À propos",
+    posts: "/posts",
+    whoami: "/whoami",
     skipToContent: "Aller au contenu",
     mainNav: "Navigation principale",
   },
@@ -23,25 +21,24 @@ export const fr: Dictionary = {
     label: "Langue",
   },
   home: {
-    eyebrow: "Blog & portfolio",
+    eyebrow: "Posts & portfolio",
     greeting: "Salut, moi c'est Noah, alias",
     mascotAlt: "Tux le manchot en sweat à capuche, souriant",
     tagline:
       "Accroche provisoire : une phrase sur ce que tu construis et ce dont tu parles. À modifier dans i18n/fr.ts.",
-    ctaBlog: "Lire le blog",
-    ctaProjects: "Voir mes projets",
-    latestPosts: "Derniers articles",
-    allPosts: "Tous les articles",
+    ctaPosts: "Lire les posts",
+    latestPosts: "Derniers posts",
+    allPosts: "Tous les posts",
+    whoami: "Qui suis-je",
+    moreAboutMe: "Le whoami complet",
     featuredProjects: "Projets choisis",
-    allProjects: "Portfolio complet",
   },
-  blog: {
-    title: "Blog",
+  posts: {
+    title: "Posts",
     description: "Articles, notes et analyses approfondies.",
-    empty: "Aucun article pour l'instant.",
-    posts: "articles",
+    empty: "Aucun post pour l'instant.",
     minRead: "min de lecture",
-    backToBlog: "Tous les articles",
+    backToPosts: "Tous les posts",
     onThisPage: "Sur cette page",
     previous: "Précédent",
     next: "Suivant",
@@ -56,9 +53,6 @@ export const fr: Dictionary = {
     externalOn: "Sur",
   },
   projects: {
-    title: "Portfolio",
-    description:
-      "Ce que j'ai construit et ce sur quoi j'ai travaillé au fil des années. Intro provisoire : à modifier dans i18n/fr.ts.",
     timeline: "Parcours",
     featured: "Projets phares",
     present: "Aujourd'hui",
@@ -76,22 +70,18 @@ export const fr: Dictionary = {
       source: "Code source",
     },
   },
-  about: {
-    title: "À propos",
-    description: "Qui je suis et comment me contacter.",
+  whoami: {
+    title: "whoami",
+    description: "Qui je suis, ce sur quoi j'ai travaillé, et comment me contacter.",
+    setup: "Setup & centres d'intérêt",
+    years: "ans",
     intro:
       "Bio provisoire. Écris ici quelques phrases sur toi : ce que tu fais, ce qui compte pour toi, ce que tu apprends. À modifier dans i18n/fr.ts.",
     contact: "Me contacter",
     contactText:
       "Provisoire : indique comment te joindre et ce qui t'intéresse.",
-    elsewhere: "Ailleurs",
   },
   footer: {
     rights: "Tous droits réservés.",
-  },
-  notFound: {
-    title: "Page introuvable",
-    text: "La page que tu cherches n'existe pas ou a été déplacée.",
-    back: "Retour à l'accueil",
   },
 };

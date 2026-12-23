@@ -4,6 +4,8 @@ export const site = {
   /** Production URL, used for canonical, hreflang, feeds and the sitemap. No trailing slash. */
   url: "https://nioz.fr",
   name: "NioZ",
+  /** The browser tab title, and the suffix of every page title. */
+  title: "NioZ's blog",
   author: "Noah",
   socials: {
     github: "https://github.com/niozow",

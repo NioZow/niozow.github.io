@@ -13,6 +13,7 @@ import { SectionTitle } from "@/components/page-header";
 import { SocialLinks } from "@/components/footer";
 import { MorphName } from "@/components/morph-name";
 import { Mascot } from "@/components/mascot";
+import { Fastfetch, IdSession } from "@/components/terminal";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -33,7 +34,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const posts = (await getEntries(lang)).slice(0, 4);
+  const entries = await getEntries(lang);
+  const posts = entries.slice(0, 4);
+  const postCount = entries.filter((e) => !e.external).length;
   const featured = projects.filter((p) => p.featured).slice(0, 3);
 
   return (
@@ -65,17 +68,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </p>
             <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-3 [animation-delay:380ms]">
               <Link
-                href={localePath(lang, "blog")}
+                href={localePath(lang, "posts")}
                 className="group inline-flex items-center gap-2 rounded-full bg-accent-solid px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_30px_-8px_var(--glow)] transition-all hover:brightness-110"
               >
-                {t.home.ctaBlog}
+                {t.home.ctaPosts}
                 <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
-                href={localePath(lang, "projects")}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-border-strong"
+                href={localePath(lang, "whoami")}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 font-mono text-sm font-medium text-fg transition-colors hover:border-border-strong"
               >
-                {t.home.ctaProjects}
+                <span className="text-accent">$</span> whoami
               </Link>
               <SocialLinks className="ml-1" />
             </div>
@@ -88,15 +91,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Latest posts */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionTitle action={<MoreLink href={localePath(lang, "blog")}>{t.home.allPosts}</MoreLink>}>
+        <SectionTitle command="ls -t ~/posts | head -4" action={<MoreLink href={localePath(lang, "posts")}>{t.home.allPosts}</MoreLink>}>
           {t.home.latestPosts}
         </SectionTitle>
-        {posts.length ? <PostList entries={posts} locale={lang} /> : <p className="text-fg-muted">{t.blog.empty}</p>}
+        {posts.length ? <PostList entries={posts} locale={lang} /> : <p className="text-fg-muted">{t.posts.empty}</p>}
+      </section>
+
+      {/* Quick whoami */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <SectionTitle command="whoami" action={<MoreLink href={localePath(lang, "whoami")}>{t.home.moreAboutMe}</MoreLink>}>
+          {t.home.whoami}
+        </SectionTitle>
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="space-y-6">
+            <p className="text-lg leading-relaxed text-fg-muted">{t.whoami.intro}</p>
+            <IdSession />
+          </div>
+          <Fastfetch locale={lang} postCount={postCount} uptimeLabel={t.whoami.years} />
+        </div>
       </section>
 
       {/* Featured projects */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionTitle action={<MoreLink href={localePath(lang, "projects")}>{t.home.allProjects}</MoreLink>}>
+        <SectionTitle command="ls ~/projects" action={<MoreLink href={localePath(lang, "whoami")}>{t.home.moreAboutMe}</MoreLink>}>
           {t.home.featuredProjects}
         </SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

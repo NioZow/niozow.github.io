@@ -1,14 +1,12 @@
 export const en = {
   meta: {
-    title: "NioZ — Blog & Portfolio",
     description:
       "Writing, projects and notes by Noah (NioZ). Placeholder description: replace in i18n/en.ts.",
   },
   nav: {
     home: "Home",
-    blog: "Blog",
-    projects: "Portfolio",
-    about: "About",
+    posts: "/posts",
+    whoami: "/whoami",
     skipToContent: "Skip to content",
     mainNav: "Main navigation",
   },
@@ -21,25 +19,24 @@ export const en = {
     label: "Language",
   },
   home: {
-    eyebrow: "Blog & portfolio",
+    eyebrow: "Posts & portfolio",
     greeting: "Hi, I'm Noah, aka",
     mascotAlt: "Tux the penguin wearing a hoodie, smiling",
     tagline:
       "Placeholder tagline: one sentence about what you build and write about. Edit it in i18n/en.ts.",
-    ctaBlog: "Read the blog",
-    ctaProjects: "See my work",
-    latestPosts: "Latest writing",
+    ctaPosts: "Read the posts",
+    latestPosts: "Latest posts",
     allPosts: "All posts",
+    whoami: "Who am I",
+    moreAboutMe: "Full whoami",
     featuredProjects: "Selected work",
-    allProjects: "Full portfolio",
   },
-  blog: {
-    title: "Blog",
+  posts: {
+    title: "Posts",
     description: "Articles, notes and deep dives.",
     empty: "No posts yet.",
-    posts: "posts",
     minRead: "min read",
-    backToBlog: "All posts",
+    backToPosts: "All posts",
     onThisPage: "On this page",
     previous: "Previous",
     next: "Next",
@@ -54,9 +51,6 @@ export const en = {
     externalOn: "On",
   },
   projects: {
-    title: "Portfolio",
-    description:
-      "What I have built and worked on over the years. Placeholder intro: edit it in i18n/en.ts.",
     timeline: "Timeline",
     featured: "Featured projects",
     present: "Present",
@@ -74,23 +68,19 @@ export const en = {
       source: "Source code",
     },
   },
-  about: {
-    title: "About",
-    description: "Who I am and how to reach me.",
+  whoami: {
+    title: "whoami",
+    description: "Who I am, what I have worked on, and how to reach me.",
+    setup: "Setup & interests",
+    years: "years",
     intro:
       "Placeholder bio. Write a few sentences about yourself here: what you do, what you care about, what you are learning. Edit it in i18n/en.ts.",
     contact: "Get in touch",
     contactText:
       "Placeholder: say how people can reach you and what you are open to.",
-    elsewhere: "Elsewhere",
   },
   footer: {
     rights: "All rights reserved.",
-  },
-  notFound: {
-    title: "Page not found",
-    text: "The page you are looking for does not exist or has moved.",
-    back: "Back to home",
   },
 };
 

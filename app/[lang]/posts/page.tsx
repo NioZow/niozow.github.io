@@ -8,14 +8,14 @@ import { parseDate } from "@/lib/format";
 import { PageHeader } from "@/components/page-header";
 import { PostList } from "@/components/post-list";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/posts">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
-  return { title: t.blog.title, description: t.blog.description, alternates: alternates(lang, "blog", locales) };
+  return { title: t.posts.title, description: t.posts.description, alternates: alternates(lang, "posts", locales) };
 }
 
-export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
+export default async function PostsIndex({ params }: PageProps<"/[lang]/posts">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
@@ -29,19 +29,19 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
 
   return (
     <>
-      <PageHeader eyebrow={`${posts.length} ${t.blog.posts}`} title={t.blog.title} description={t.blog.description}>
+      <PageHeader command="ls -l ~/posts" title={t.posts.title} description={t.posts.description}>
         <a
           href={`/${lang}/feed.xml`}
           className="animate-fade-up mt-8 inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-4 py-2 text-sm text-fg-muted transition-colors [animation-delay:180ms] hover:border-border-strong hover:text-fg"
         >
           <Rss aria-hidden className="size-4 text-accent" />
-          {t.blog.rss}
+          {t.posts.rss}
         </a>
       </PageHeader>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        {posts.length === 0 && <p className="text-fg-muted">{t.blog.empty}</p>}
+        {posts.length === 0 && <p className="text-fg-muted">{t.posts.empty}</p>}
         {[...byYear.entries()].map(([year, list]) => (
-          <section key={year} className="grid gap-2 border-b border-border py-8 last:border-0 md:grid-cols-[8rem_1fr]">
+          <section key={year} className="grid grid-cols-[minmax(0,1fr)] gap-2 border-b border-border py-8 last:border-0 md:grid-cols-[8rem_minmax(0,1fr)]">
             <h2 className="pt-6 font-mono text-sm text-fg-subtle md:sticky md:top-24 md:self-start">{year}</h2>
             <PostList entries={list} locale={lang} />
           </section>

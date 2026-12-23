@@ -11,7 +11,7 @@ function languages(path: string, available: readonly Locale[]) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "blog", "projects", "about"];
+  const pages = ["", "posts", "whoami"];
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {

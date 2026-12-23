@@ -3,15 +3,15 @@
 Posts are MDX files: Markdown, plus React components when you need them.
 
 ```text
-content/blog/en/<slug>.mdx    English
-content/blog/fr/<slug>.mdx    French
+content/posts/en/<slug>.mdx    English
+content/posts/fr/<slug>.mdx    French
 ```
 
-The file name is the URL: `content/blog/en/my-post.mdx` becomes `https://nioz.fr/en/blog/my-post/`.
+The file name is the URL: `content/posts/en/my-post.mdx` becomes `https://nioz.fr/en/posts/my-post/`.
 
 ## A new post
 
-Create `content/blog/en/my-post.mdx`, or run `just new-post my-post en "My post title"` to start from a template (it starts as a draft):
+Create `content/posts/en/my-post.mdx`, or run `just new-post my-post en "My post title"` to start from a template (it starts as a draft):
 
 ```mdx
 export const metadata = {
@@ -49,13 +49,13 @@ With `draft: true`, the post shows in `just dev` (with a "draft" label) but is l
 ## Translations
 
 - A translation uses **the same file name** in the other folder: `en/my-post.mdx` and `fr/my-post.mdx`.
-- A post with no translation still appears in the other language. It is listed with an "In French" / "En anglais" label, and its page there (for example `/fr/blog/my-post/`) shows the original text under a notice saying it hasn't been translated yet. That page tells search engines that the original is the real one, and it isn't in the sitemap.
+- A post with no translation still appears in the other language. It is listed with an "In French" / "En anglais" label, and its page there (for example `/fr/posts/my-post/`) shows the original text under a notice saying it hasn't been translated yet. That page tells search engines that the original is the real one, and it isn't in the sitemap.
 - On a translated post, a "Read this post in French/English" link appears. The language switcher always goes to the same post in the other language.
-- The blog needs **at least one published post**, or the build fails.
+- The site needs **at least one published post**, or the build fails.
 
 ## Posts published elsewhere
 
-Articles published on another site, such as the Synacktiv blog, go in `content/external.ts`: date, publisher, and a title, description and URL in each language. They are listed with the blog's own posts, on the home page and in the RSS feeds, and clicking one goes straight to the article. They have no page on this site.
+Articles published on another site, such as the Synacktiv blog, go in `content/external.ts`: date, publisher, and a title, description and URL in each language. They are listed with this site's own posts, on the home page and in the RSS feeds, and clicking one goes straight to the article. They have no page on this site.
 
 ## Headings
 
@@ -65,7 +65,7 @@ Use `##` for sections and `###` for subsections. The page title is already the `
 
 ```md
 **bold**, _italic_, ~~strikethrough~~, `inline code`
-[internal link](/en/projects/), [external link](https://example.com)
+[internal link](/en/whoami/), [external link](https://example.com)
 <kbd>Ctrl</kbd> + <kbd>K</kbd>, <mark>highlight</mark>
 A footnote.[^1]
 
@@ -133,10 +133,10 @@ Wide tables scroll sideways on phones.
 
 ## Images
 
-Put images in `public/assets/blog/<slug>/` and reference them by absolute path:
+Put images in `public/assets/posts/<slug>/` and reference them by absolute path:
 
 ```md
-![Describe the image for screen readers](/assets/blog/my-post/diagram.png)
+![Describe the image for screen readers](/assets/posts/my-post/diagram.png)
 <p className="caption">Source: <a href="https://example.com">somewhere</a></p>
 ```
 

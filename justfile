@@ -45,10 +45,10 @@ images: _deps
 new-post slug lang="en" title="New post":
     #!/usr/bin/env bash
     set -euo pipefail
-    file="content/blog/{{lang}}/{{slug}}.mdx"
+    file="content/posts/{{lang}}/{{slug}}.mdx"
     if [[ "{{lang}}" != "en" && "{{lang}}" != "fr" ]]; then echo "lang must be en or fr" >&2; exit 1; fi
     if [[ -e "$file" ]]; then echo "$file already exists" >&2; exit 1; fi
-    mkdir -p "content/blog/{{lang}}" "public/assets/blog/{{slug}}"
+    mkdir -p "content/posts/{{lang}}" "public/assets/posts/{{slug}}"
     cat > "$file" <<MDX
     export const metadata = {
       title: '{{title}}',
@@ -63,7 +63,7 @@ new-post slug lang="en" title="New post":
     ## First section
     MDX
     sed -i 's/^    //' "$file"
-    echo "Created $file (draft). Images go in public/assets/blog/{{slug}}/"
+    echo "Created $file (draft). Images go in public/assets/posts/{{slug}}/"
 
 # Remove build output and caches
 clean:

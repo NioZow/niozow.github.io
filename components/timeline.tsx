@@ -33,7 +33,7 @@ export function Timeline({ entries, locale }: { entries: TimelineEntry[]; locale
         className="absolute bottom-0 left-[11px] top-2 w-px bg-gradient-to-b from-accent via-border-strong to-transparent md:left-[calc(11rem+11px)]"
       />
       {[...groups.entries()].map(([year, items]) => (
-        <li key={year} className="timeline-year-group relative grid gap-4 pb-14 md:grid-cols-[11rem_1fr] md:gap-0">
+        <li key={year} className="timeline-year-group relative grid grid-cols-[minmax(0,1fr)] gap-4 pb-14 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-0">
           <div className="pl-10 md:pl-0">
             <p
               className="timeline-year font-display text-6xl font-extrabold leading-none tracking-tighter md:sticky md:top-28 md:text-7xl"

@@ -28,7 +28,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/[lang]/f
 
   const items = posts
     .map((post) => {
-      const url = post.external ? post.url : absoluteUrl(localePath(lang, `blog/${post.slug}`));
+      const url = post.external ? post.url : absoluteUrl(localePath(lang, `posts/${post.slug}`));
       return `    <item>
       <title>${escape(post.title)}</title>
       <link>${url}</link>
@@ -43,9 +43,9 @@ ${(post.tags ?? []).map((tag) => `      <category>${escape(tag)}</category>`).jo
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escape(`${site.name} — ${t.blog.title}`)}</title>
+    <title>${escape(site.title)}</title>
     <link>${home}</link>
-    <description>${escape(t.blog.description)}</description>
+    <description>${escape(t.posts.description)}</description>
     <language>${localeTags[lang]}</language>
     <atom:link href="${absoluteUrl(`/${lang}/feed.xml`)}" rel="self" type="application/rss+xml" />
 ${posts[0] ? `    <lastBuildDate>${parseDate((!posts[0].external && posts[0].updated) || posts[0].date).toUTCString()}</lastBuildDate>\n` : ""}${items}

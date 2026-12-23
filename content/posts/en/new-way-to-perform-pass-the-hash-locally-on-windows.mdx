@@ -36,7 +36,7 @@ But what's Pass-The-Hash ? Pass-The-Hash is a very famous technique used to auth
 
 First before diving into how I managed to perform pass-the-hash through the windows APIs InitializeSecurityContext & AcceptSecurityContext, I will talk a bit about the NTLM protocol and how it works. If you already know how the protocol works, feel free to skip that section.
 
-![NTLM flow](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/ntlm-network-flow.png)
+![NTLM flow](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/ntlm-network-flow.png)
 
 So as shown by the image, the first step of the NTLM authentication process is that the client sends a first message called "negotiate token" to the server. This message includes the features supported by the client like which type of encoding or security it supports. The client may include the username of the user it wants to authenticate as and the name of the server but it is not mandatory.
 
@@ -59,7 +59,7 @@ Now that you know the basics of how NTLM works, we can go deeper into its Window
 
 Here is a great overview of how NTLM authentication is performed with the InitializeSecurityContext & AcceptSecurityContext APIs:
 
-![NTLM api view](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/ntlm-api-view.png)
+![NTLM api view](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/ntlm-api-view.png)
 
 <p className="caption">Source <a href="https://nostarch.com/windows-security-internals">Windows Security Internals</a> by <a href="https://x.com/tiraniddo">James Forshaw</a></p>
 
@@ -360,25 +360,25 @@ if ( ! NT_SUCCESS( status = QuerySecurityContextToken( &serverCtx, &accessToken 
 
 We now have an impersonation access token for the user, so it's game over right ? Let's see!
 
-![demo pass the hash as a medium integrity process](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/demo3.png)
+![demo pass the hash as a medium integrity process](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/demo3.png)
 
 Hummm, as you can see, in the context of a medium integrity process, it's not really game over. We fall under the restrictions of tokens. Why we can't create a process with that token in complex topic. Again, if you want to know more about why it's not possible I suggest you read the [Windows Security Internals](https://nostarch.com/windows-security-internals) book by [James Forshaw](https://x.com/tiraniddo).
 
 A workaround for that is to impersonate the token in a thread, that can be done using the `--remote-impersonation` switch with runascs.exe, however this has downsides and I couldn't make it work for now.
 
-![demo pass the hash as a medium integrity process using --remote-impersonation](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/demo4.png)
+![demo pass the hash as a medium integrity process using --remote-impersonation](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/demo4.png)
 
 #### As a high integrity process
 
 Let's now see in the context of a high integrity process:
 
-![demo pass the hash as a high integrity process](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/demo1.png)
+![demo pass the hash as a high integrity process](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/demo1.png)
 
 It may seems like it is working perfectly, however the `user1` user is a member of the BUILTIN\Administrators group but does not have the associated privileges. This is because Windows filters the tokens of **local users** that are part of the BUILTIN\Administrators group, when those users try to authenticate locally using NTLM.
 
 Fortunately for us, it is possible to disable that behaviour by changing the `LocalAccountTokenFilterPolicy` property of the `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` registry key to `1`. You can do this by using the `--disable-token-filtering` switch in RunasCs. Again, this workaround is not my finding, it is [James Forshaw](https://x.com/tiraniddo)'s finding, credits go to him.
 
-![demo pass the hash as a high integrity process and disabling token filtering](/assets/blog/new-way-to-perform-pass-the-hash-locally-on-windows/demo2.png)
+![demo pass the hash as a high integrity process and disabling token filtering](/assets/posts/new-way-to-perform-pass-the-hash-locally-on-windows/demo2.png)
 
 <Callout type="warning">
 

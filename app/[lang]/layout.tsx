@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const t = getDictionary(lang);
   return {
     metadataBase: new URL(site.url),
-    title: { default: t.meta.title, template: `%s · ${site.name}` },
+    title: { default: site.title, template: `%s · ${site.title}` },
     description: t.meta.description,
     authors: [{ name: site.author }],
     icons: ICONS,

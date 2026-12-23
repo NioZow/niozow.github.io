@@ -33,9 +33,8 @@ export async function Header({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const slugIndex = await getSlugIndex();
   const items = [
-    { href: localePath(locale, "blog"), label: t.nav.blog },
-    { href: localePath(locale, "projects"), label: t.nav.projects },
-    { href: localePath(locale, "about"), label: t.nav.about },
+    { href: localePath(locale, "posts"), label: t.nav.posts },
+    { href: localePath(locale, "whoami"), label: t.nav.whoami },
   ];
 
   return (

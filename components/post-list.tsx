@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/format";
 import { localePath } from "@/lib/site";
 
 const rowClass =
-  "group relative -mx-4 grid gap-2 rounded-2xl px-4 py-6 transition-colors hover:bg-surface sm:grid-cols-[9rem_1fr_auto] sm:gap-6";
+  "group relative -mx-4 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl px-4 py-6 transition-colors hover:bg-surface sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:gap-6";
 
 function Badge({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
@@ -25,17 +25,21 @@ export function PostRow({ entry, locale }: { entry: BlogEntry; locale: Locale })
 
   const body = (
     <>
-      <time dateTime={entry.date} className="pt-1 font-mono text-xs text-fg-subtle">
-        {formatDate(entry.date, locale, "short")}
-      </time>
+      <div className="flex gap-3 pt-1 font-mono text-xs text-fg-subtle sm:flex-col sm:gap-1">
+        {/* ls -l style: an external post is a symlink to where it lives. */}
+        <span aria-hidden className="opacity-60">
+          {entry.external ? "lrwxrwxrwx" : "-rw-r--r--"}
+        </span>
+        <time dateTime={entry.date}>{formatDate(entry.date, locale, "short")}</time>
+      </div>
       <div className="min-w-0">
         <h3 className="font-display text-xl font-semibold tracking-tight text-fg transition-colors group-hover:text-accent">
           <span lang={untranslated ? entry.locale : undefined}>{entry.title}</span>
           {!entry.external && entry.draft && <Badge>draft</Badge>}
           {untranslated && (
-            <Badge title={t.blog.untranslatedTitle}>
+            <Badge title={t.posts.untranslatedTitle}>
               <Languages aria-hidden className="size-3" />
-              {t.blog.originalLanguage}
+              {t.posts.originalLanguage}
             </Badge>
           )}
         </h3>
@@ -45,7 +49,7 @@ export function PostRow({ entry, locale }: { entry: BlogEntry; locale: Locale })
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-subtle">
           {entry.external ? (
             <span className="inline-flex items-center gap-1.5 text-accent">
-              {t.blog.externalOn} {entry.publisher}
+              {t.posts.externalOn} {entry.publisher}
               {entry.emoji && (
                 <span aria-hidden className="font-sans text-sm leading-none">
                   {entry.emoji}
@@ -54,7 +58,7 @@ export function PostRow({ entry, locale }: { entry: BlogEntry; locale: Locale })
             </span>
           ) : (
             <span>
-              {entry.readingMinutes} {t.blog.minRead}
+              {entry.readingMinutes} {t.posts.minRead}
             </span>
           )}
           {entry.tags?.map((tag) => (
@@ -76,7 +80,7 @@ export function PostRow({ entry, locale }: { entry: BlogEntry; locale: Locale })
           {body}
         </a>
       ) : (
-        <Link href={localePath(locale, `blog/${entry.slug}`)} className={rowClass}>
+        <Link href={localePath(locale, `posts/${entry.slug}`)} className={rowClass}>
           {body}
         </Link>
       )}

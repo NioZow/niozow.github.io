@@ -72,7 +72,7 @@ If the checkbox stays grey for more than a day, remove the custom domain, save, 
 GitHub Pages serves a single custom domain per site, so after the switch `blog.nioz.fr` stops working, and old links to it would break. To keep them working:
 
 1. At your DNS provider, replace the `blog` record with a **URL redirect / forwarding** rule `blog.nioz.fr/*` → `https://nioz.fr/*`, keeping the path. Most registrars offer this. Otherwise, delete the record.
-2. The old post URL `/posts/new-way-to-perform-pass-the-hash-locally-on-windows/` still exists on the new site, as a small page in `public/posts/…` that forwards to `/en/blog/new-way-to-perform-pass-the-hash-locally-on-windows/`.
+2. The old post URL `/posts/new-way-to-perform-pass-the-hash-locally-on-windows/` still exists on the new site, as a small page in `public/posts/…` that forwards to `/en/posts/new-way-to-perform-pass-the-hash-locally-on-windows/`.
 
 Old RSS subscribers (`/feed.xml`) need to resubscribe to `/en/feed.xml`: feed readers don't follow HTML redirects.
 

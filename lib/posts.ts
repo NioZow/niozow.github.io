@@ -28,7 +28,7 @@ export type Post = PostMetadata & {
 
 type MdxModule = { default: ComponentType; metadata: PostMetadata };
 
-const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
+const CONTENT_DIR = path.join(process.cwd(), "content", "posts");
 const showDrafts = process.env.NODE_ENV !== "production";
 
 async function listSlugs(locale: Locale): Promise<string[]> {
@@ -41,7 +41,7 @@ async function listSlugs(locale: Locale): Promise<string[]> {
 }
 
 async function importPost(locale: Locale, slug: string): Promise<MdxModule> {
-  return import(`@/content/blog/${locale}/${slug}.mdx`);
+  return import(`@/content/posts/${locale}/${slug}.mdx`);
 }
 
 /** Strips the MDX metadata export, imports, JSX and code so only prose is counted. */

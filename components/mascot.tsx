@@ -4,7 +4,17 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { MASCOT } from "@/lib/assets";
 
 /** Tux in a slowly turning red ring; tilts toward the pointer. */
-export function Mascot({ alt }: { alt: string }) {
+export function Mascot({
+  alt,
+  priority = true,
+  className = "max-w-[22rem]",
+}: {
+  alt: string;
+  /** Load it first: true for the hero, false elsewhere. */
+  priority?: boolean;
+  /** Size of the whole thing; it scales with its width. */
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -13,7 +23,7 @@ export function Mascot({ alt }: { alt: string }) {
 
   return (
     <div
-      className="relative mx-auto aspect-square w-full max-w-[22rem] [perspective:900px]"
+      className={`relative mx-auto aspect-square w-full [perspective:900px] ${className}`}
       onPointerMove={(e) => {
         if (reduce) return;
         const box = e.currentTarget.getBoundingClientRect();
@@ -45,7 +55,8 @@ export function Mascot({ alt }: { alt: string }) {
           alt={alt}
           width={640}
           height={640}
-          fetchPriority="high"
+          fetchPriority={priority ? "high" : "auto"}
+          loading={priority ? undefined : "lazy"}
           className="bob size-full rounded-full object-cover shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-border-strong"
         />
       </motion.div>

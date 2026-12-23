@@ -42,8 +42,8 @@ export function Footer({ locale }: { locale: Locale }) {
           <SocialLinks />
           <a
             href={`/${locale}/feed.xml`}
-            aria-label={t.blog.rss}
-            title={t.blog.rss}
+            aria-label={t.posts.rss}
+            title={t.posts.rss}
             className="grid size-9 place-items-center rounded-full text-fg-muted transition-colors hover:bg-surface hover:text-accent"
           >
             <Rss aria-hidden className="size-4" />
