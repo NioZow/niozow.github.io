@@ -118,6 +118,7 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <SectionTitle command="ls ~/projects">{t.projects.featured}</SectionTitle>
+        <p className="-mt-4 mb-8 text-fg-muted">{t.projects.publicNote}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sortedProjects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} locale={lang} index={i} />

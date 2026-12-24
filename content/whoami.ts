@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Crosshair, Cpu, Network } from "lucide-react";
+import { Bug, Cpu, KeyRound, Network } from "lucide-react";
 import type { Localized } from "@/content/portfolio";
 
 /**
@@ -52,36 +52,42 @@ export type Interest = {
   tags?: string[];
 };
 
-/**
- * The interests section of the whoami page, one card each, in this order.
- * The descriptions are placeholders: replace them with your own words.
- */
+/** The interests section of the whoami page, one card each, in this order. */
 export const interests: Interest[] = [
-  {
-    icon: Cpu,
-    title: { en: "Windows internals", fr: "Internes de Windows" },
-    description: {
-      en: "Placeholder: what draws you to Windows internals, what you dig into (tokens, logon sessions, LSASS, the kernel…) and what you have found along the way.",
-      fr: "Provisoire : ce qui t'attire dans les internes de Windows, ce que tu creuses (jetons, sessions de logon, LSASS, le noyau…) et ce que tu y as trouvé.",
-    },
-    tags: ["Win32", "NT API", "LSASS", "Tokens"],
-  },
   {
     icon: Network,
     title: { en: "Active Directory", fr: "Active Directory" },
     description: {
-      en: "Placeholder: the parts of AD you like to attack or study (Kerberos, delegation, ADCS, trusts…) and why.",
-      fr: "Provisoire : les parties d'AD que tu aimes attaquer ou étudier (Kerberos, délégation, ADCS, relations d'approbation…) et pourquoi.",
+      en: "Kerberos, delegation, ADCS, trusts, and the attack paths that connect them.",
+      fr: "Kerberos, la délégation, ADCS, les relations d'approbation, et les chemins d'attaque qui les relient.",
     },
-    tags: ["Kerberos", "NTLM", "ADCS", "Delegation"],
+    tags: ["Kerberos", "NTLM", "ADCS", "BloodHound"],
   },
   {
-    icon: Crosshair,
-    title: { en: "Offensive security", fr: "Sécurité offensive" },
+    icon: Cpu,
+    title: { en: "Windows internals", fr: "Internes de Windows" },
     description: {
-      en: "Placeholder: pentest, red team, tooling, research… say what you do and what you are learning right now.",
-      fr: "Provisoire : pentest, red team, outillage, recherche… dis ce que tu fais et ce que tu apprends en ce moment.",
+      en: "How Windows decides who can do what: tokens, privileges, access checks. And how EDRs watch all of it.",
+      fr: "Comment Windows décide qui peut faire quoi : jetons, privilèges, contrôles d'accès. Et comment les EDR surveillent tout ça.",
     },
-    tags: ["Pentest", "Red team", "Tooling"],
+    tags: ["NT API", "Tokens", "Privileges", "EDR"],
+  },
+  {
+    icon: Bug,
+    title: { en: "Malware development", fr: "Développement de malware" },
+    description: {
+      en: "Writing offensive tooling to understand how it works: C2s, loaders, BOFs, position-independent code.",
+      fr: "Écrire des outils offensifs pour comprendre leur fonctionnement : C2, loaders, BOF, code indépendant de la position.",
+    },
+    tags: ["C", "BOF", "PIC", "C2"],
+  },
+  {
+    icon: KeyRound,
+    title: { en: "Cryptography and blockchain", fr: "Cryptographie et blockchain" },
+    description: {
+      en: "The maths behind cryptography, and the blockchain technologies built on it.",
+      fr: "Les mathématiques derrière la cryptographie, et les technologies blockchain qui reposent dessus.",
+    },
+    tags: ["Cryptography", "Blockchain"],
   },
 ];

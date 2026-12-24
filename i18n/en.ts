@@ -1,10 +1,9 @@
 export const en = {
   meta: {
     description:
-      "Writing, projects and notes by Noah (NioZ). Placeholder description: replace in i18n/en.ts.",
+      "Noah (NioZ), pentester at Synacktiv. Notes and write-ups on Active Directory, Windows internals and offensive tooling.",
   },
   nav: {
-    home: "Home",
     posts: "~/posts",
     whoami: "$ whoami",
     skipToContent: "Skip to content",
@@ -23,7 +22,7 @@ export const en = {
     greeting: "Hi, I'm Noah, aka",
     mascotAlt: "Tux the penguin wearing a hoodie, smiling",
     tagline:
-      "Placeholder tagline: one sentence about what you build and write about. Edit it in i18n/en.ts.",
+      "Pentester at Synacktiv. I write about Active Directory, Windows internals, and the tools I build to understand them.",
     ctaPosts: "Read the posts",
     latestPosts: "Latest posts",
     allPosts: "All posts",
@@ -54,14 +53,9 @@ export const en = {
   projects: {
     timeline: "Timeline",
     featured: "Featured projects",
+    publicNote: "These are my public projects; most of what I build stays private.",
     present: "Present",
     projectsShipped: "Projects",
-    kinds: {
-      work: "Work",
-      project: "Project",
-      education: "Education",
-      achievement: "Milestone",
-    },
     links: {
       live: "Live site",
       source: "Source code",
@@ -77,10 +71,10 @@ export const en = {
     inInfosec: "My infosec journey",
     startedAt: "started at 16",
     intro:
-      "Placeholder bio. Write a few sentences about yourself here: what you do, what you care about, what you are learning. Edit it in i18n/en.ts.",
+      "I'm a pentester at Synacktiv, as an apprentice during my cybersecurity engineering degree. I spend most of my time on Active Directory and Windows internals, and I write my own tools to understand how things work. Lately, I've been learning cryptography and blockchain.",
     contact: "Get in touch",
     contactText:
-      "Placeholder: say how people can reach you and what you are open to.",
+      "A question about a post, a correction, or just want to talk security? Email is the best way to reach me.",
   },
   footer: {
     rights: "All rights reserved.",

@@ -4,10 +4,9 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     description:
-      "Articles, projets et notes de Noah (NioZ). Description provisoire : à remplacer dans i18n/fr.ts.",
+      "Noah (NioZ), pentesteur chez Synacktiv. Notes et articles sur Active Directory, les internes de Windows et l'outillage offensif.",
   },
   nav: {
-    home: "Accueil",
     posts: "~/posts",
     whoami: "$ whoami",
     skipToContent: "Aller au contenu",
@@ -25,7 +24,7 @@ export const fr: Dictionary = {
     greeting: "Salut, moi c'est Noah, alias",
     mascotAlt: "Tux le manchot en sweat à capuche, souriant",
     tagline:
-      "Accroche provisoire : une phrase sur ce que tu construis et ce dont tu parles. À modifier dans i18n/fr.ts.",
+      "Pentesteur chez Synacktiv. J'écris sur Active Directory, les internes de Windows, et les outils que je développe pour les comprendre.",
     ctaPosts: "Lire les posts",
     latestPosts: "Derniers posts",
     allPosts: "Tous les posts",
@@ -56,14 +55,9 @@ export const fr: Dictionary = {
   projects: {
     timeline: "Parcours",
     featured: "Projets phares",
+    publicNote: "Ce sont mes projets publics ; la plupart de ce que je développe reste privé.",
     present: "Aujourd'hui",
     projectsShipped: "Projets",
-    kinds: {
-      work: "Travail",
-      project: "Projet",
-      education: "Formation",
-      achievement: "Étape",
-    },
     links: {
       live: "Site en ligne",
       source: "Code source",
@@ -79,10 +73,10 @@ export const fr: Dictionary = {
     inInfosec: "Mon aventure en infosec",
     startedAt: "commencée à 16 ans",
     intro:
-      "Bio provisoire. Écris ici quelques phrases sur toi : ce que tu fais, ce qui compte pour toi, ce que tu apprends. À modifier dans i18n/fr.ts.",
+      "Je suis pentesteur chez Synacktiv, en alternance pendant mon cycle ingénieur en cybersécurité. Je passe la plupart de mon temps sur Active Directory et les internes de Windows, et j'écris mes propres outils pour comprendre comment les choses fonctionnent. En ce moment, j'apprends la cryptographie et la blockchain.",
     contact: "Me contacter",
     contactText:
-      "Provisoire : indique comment te joindre et ce qui t'intéresse.",
+      "Une question sur un article, une correction, ou simplement envie de parler sécurité ? Le plus simple est de m'écrire par e-mail.",
   },
   footer: {
     rights: "Tous droits réservés.",
