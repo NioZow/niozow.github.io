@@ -54,20 +54,14 @@ export const fr: Dictionary = {
   },
   projects: {
     timeline: "Parcours",
-    featured: "Quelques projets",
     publicNote: "Ce ne sont que mes projets publics : la plupart de ce que je code reste privé.",
     present: "Aujourd'hui",
     projectsShipped: "Projets",
-    links: {
-      live: "Site en ligne",
-      source: "Code source",
-    },
   },
   whoami: {
     title: "whoami",
     description: "Qui je suis, ce sur quoi j'ai bossé et comment me contacter.",
-    setup: "Setup",
-    interests: "Centres d'intérêt",
+    setup: "En bref",
     years: "ans",
     inInfosec: "Dans l'infosec",
     startedAt: "j'ai commencé à 16 ans",

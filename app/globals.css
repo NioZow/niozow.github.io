@@ -741,7 +741,7 @@ code[data-theme*=" "] span {
 }
 
 .ring-spin {
-  animation: spin-slow 18s linear infinite;
+  animation: spin-slow 30s linear infinite;
 }
 .bob {
   animation: bob 6s ease-in-out infinite;
@@ -881,7 +881,7 @@ code[data-theme*=" "] span {
   white-space: nowrap;
   vertical-align: bottom;
   width: calc(var(--n) * 1ch);
-  animation: typing calc(var(--n) * var(--char, 55ms)) steps(var(--n), jump-start) var(--delay, 150ms) both;
+  animation: typing calc(var(--n) * var(--char, 30ms)) steps(var(--n), jump-start) var(--delay, 150ms) both;
 }
 .typed[data-wait],
 .replay[data-wait] .typed {

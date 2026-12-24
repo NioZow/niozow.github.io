@@ -1,15 +1,15 @@
 /** Terminal animation timings, in ms. The CSS in globals.css (.typed, .line-in) reads them through variables. */
 
 /** Time to type one character. */
-export const CHAR_MS = 55;
+export const CHAR_MS = 30;
 /** Time between two printed output lines. */
-export const LINE_MS = 60;
+export const LINE_MS = 35;
 /**
  * One full turn of the red ring around Tux (components/mascot.tsx). Every
  * command and terminal session starts over once per turn, so the fastfetch
  * replays exactly when its avatar's ring comes back to the start.
  */
-export const CYCLE_MS = 18000;
+export const CYCLE_MS = 30000;
 /** Pause before a command starts typing. */
 export const TYPE_DELAY_MS = 150;
 

@@ -1,10 +1,8 @@
-import type { LucideIcon } from "lucide-react";
-import { Bug, Cpu, KeyRound, Network } from "lucide-react";
 import type { Localized } from "@/content/portfolio";
 
 /**
- * What the whoami page shows: the shell prompt, `id`, the fastfetch card and
- * the interests section. Edit freely.
+ * What the whoami page shows: the shell prompt, `id`, and the terminal with
+ * fastfetch and `ls ~/interests`. Edit freely.
  */
 
 export const shell = {
@@ -33,7 +31,7 @@ export type FetchRow = {
 export const startedOn = "2021-06-01";
 
 /**
- * The fastfetch card. Interests have their own section, below. `Uptime` and
+ * The fastfetch card. `Uptime` and
  * `Packages` are computed by the component and printed right after `Kernel`,
  * where fastfetch puts them.
  */
@@ -52,52 +50,14 @@ export const fastfetch: FetchRow[] = [
   { key: "Locale", value: "fr_FR, en_US" },
 ];
 
-export type Interest = {
-  /** Any icon from lucide-react (https://lucide.dev/icons). */
-  icon: LucideIcon;
-  title: Localized;
-  /** A paragraph or two. Separate paragraphs with a blank line ("\n\n"). */
-  description: Localized;
-  /** Short keywords, shown in mono under the text. Kept as-is in both languages. */
-  tags?: string[];
-};
-
-/** The interests section of the whoami page, one card each, in this order. */
-export const interests: Interest[] = [
-  {
-    icon: Network,
-    title: { en: "Active Directory", fr: "Active Directory" },
-    description: {
-      en: "Kerberos, delegation, ADCS, trusts, and the attack paths that connect them.",
-      fr: "Kerberos, la délégation, ADCS, les trusts, et tous les chemins d'attaque qui les relient.",
-    },
-    tags: ["Kerberos", "NTLM", "ADCS", "BloodHound"],
-  },
-  {
-    icon: Cpu,
-    title: { en: "Windows internals", fr: "Windows internals" },
-    description: {
-      en: "How Windows decides who can do what, through tokens, privileges and access checks, and how EDRs monitor all of it.",
-      fr: "Comment Windows décide qui a le droit de faire quoi (tokens, privilèges, contrôles d'accès), et comment les EDR surveillent tout ça.",
-    },
-    tags: ["NT API", "Tokens", "Privileges", "EDR"],
-  },
-  {
-    icon: Bug,
-    title: { en: "Malware development", fr: "Développement de malwares" },
-    description: {
-      en: "Writing offensive tooling to understand how it works: C2s, loaders, BOFs, position-independent code.",
-      fr: "Coder mes propres outils offensifs pour comprendre comment ils marchent : C2, loaders, BOF, code indépendant de la position.",
-    },
-    tags: ["C", "BOF", "PIC", "C2"],
-  },
-  {
-    icon: KeyRound,
-    title: { en: "Cryptography and blockchain", fr: "Cryptographie et blockchain" },
-    description: {
-      en: "The maths behind cryptography, and the blockchain technologies built on it.",
-      fr: "Les maths derrière la cryptographie, et les blockchains construites dessus.",
-    },
-    tags: ["Cryptography", "Blockchain"],
-  },
+/**
+ * What `ls ~/interests` prints: names only, sorted like ls sorts them. Give
+ * `{ en, fr }` for a name that changes with the language.
+ */
+export const interests: (string | Localized)[] = [
+  "active-directory",
+  "windows-internals",
+  { en: "malware-dev", fr: "dev-malware" },
+  { en: "cryptography", fr: "cryptographie" },
+  "blockchain",
 ];
