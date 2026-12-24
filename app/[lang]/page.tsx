@@ -82,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <SocialLinks className="ml-1" />
             </div>
           </div>
-          <div className="animate-fade-up mx-auto w-64 [animation-delay:200ms] sm:w-80 lg:w-full">
+          <div className="animate-fade-up hidden w-full [animation-delay:200ms] lg:block">
             <Mascot alt={t.home.mascotAlt} />
           </div>
         </div>
