@@ -16,6 +16,8 @@ export type TimelineEntry = {
   /** Company, school or context. */
   place?: string;
   description: Localized;
+  /** A link shown under the description, to a page of this site (a path without the language). */
+  link?: { path: string; label: Localized };
 };
 
 export type Project = {
@@ -44,74 +46,84 @@ export const timeline: TimelineEntry[] = [
   {
     start: 2025,
     end: null,
-    title: { en: "Cryptography and blockchain", fr: "Cryptographie et blockchain" },
-    description: {
-      en: "Learning cryptography and how blockchain technologies are built on it, alongside work.",
-      fr: "Apprentissage de la cryptographie et de la façon dont les technologies blockchain reposent dessus, en parallèle du travail.",
+    title: {
+      en: "Cryptography and blockchain",
+      fr: "Cryptographie et blockchain",
     },
-  },
-  {
-    start: 2024,
-    end: null,
-    title: { en: "Apprentice pentester", fr: "Pentesteur en alternance" },
-    place: "Synacktiv",
     description: {
-      en: "Penetration testing at Synacktiv since September 2024, as an apprentice for the three years of my engineering degree.",
-      fr: "Tests d'intrusion chez Synacktiv depuis septembre 2024, en alternance pendant les trois ans de mon cycle ingénieur.",
+      en: "Studying cryptography and the blockchain technologies built on it, alongside my work as a pentester.",
+      fr: "J'étudie la cryptographie et les technologies blockchain qui reposent dessus, en parallèle de mon travail de pentesteur.",
     },
   },
   {
     start: 2024,
     end: null,
     title: {
-      en: "Engineering degree in cybersecurity, apprenticeship",
-      fr: "Cycle ingénieur en cybersécurité, en alternance",
+      en: "Apprentice pentester",
+      fr: "Pentesteur en alternance",
     },
+    place: "Synacktiv",
     description: {
-      en: "Three-year engineering program, started right after finishing my preparatory cycle.",
-      fr: "Formation d'ingénieur en trois ans, commencée juste après mon cycle préparatoire.",
+      en: "Joined Synacktiv in September 2024, right after my preparatory cycle. Most of my time goes into penetration tests for clients, and I also do research from time to time. Some of it ends up on this blog.",
+      fr: "Arrivé chez Synacktiv en septembre 2024, juste après mon cycle préparatoire. L'essentiel de mon temps va aux tests d'intrusion pour des clients, et je fais aussi de la recherche de temps en temps. Une partie finit sur ce blog.",
     },
+    link: { path: "posts", label: { en: "Read the posts", fr: "Lire les articles" } },
   },
   {
     start: 2024,
-    title: { en: "Windows internals", fr: "Internes de Windows" },
+    title: {
+      en: "Windows internals",
+      fr: "Internes de Windows",
+    },
     description: {
-      en: "Read Windows Security Internals by James Forshaw and Evading EDR by Matt Hand, to understand the Windows security model and how EDRs observe the system.",
-      fr: "Lecture de Windows Security Internals de James Forshaw et d'Evading EDR de Matt Hand, pour comprendre le modèle de sécurité de Windows et la façon dont les EDR observent le système.",
+      en: "Studied the Windows security model and how EDRs observe the system, through Windows Security Internals by James Forshaw and Evading EDR by Matt Hand.",
+      fr: "Étude du modèle de sécurité de Windows et de la façon dont les EDR observent le système, avec Windows Security Internals de James Forshaw et Evading EDR de Matt Hand.",
     },
   },
   {
     start: 2023,
-    title: { en: "Malware development", fr: "Développement de malware" },
+    title: {
+      en: "Malware development",
+      fr: "Développement de malware",
+    },
     description: {
-      en: "Took the MalDev Academy course, then built my own tools to understand how they work: a C2, loaders, BOFs and a PIC template. The PIC template (imperium) and the BOFs (bof-collection) are on my GitHub.",
-      fr: "Suivi du cours de MalDev Academy, puis écriture de mes propres outils pour comprendre leur fonctionnement : un C2, des loaders, des BOF et un template PIC. Le template PIC (imperium) et les BOF (bof-collection) sont sur mon GitHub.",
+      en: "Followed the MalDev Academy course, then wrote my own tooling to understand it from the inside: a command-and-control framework, loaders, Beacon Object Files and a position-independent code template. The last two are public on GitHub.",
+      fr: "Suivi du cours de MalDev Academy, puis écriture de mes propres outils pour les comprendre de l'intérieur : un framework de command and control, des loaders, des Beacon Object Files et un template de code indépendant de la position. Les deux derniers sont publics sur GitHub.",
     },
   },
   {
     start: 2022,
     end: 2023,
-    title: { en: "Active Directory", fr: "Active Directory" },
-    description: {
-      en: "Hack The Box Pro Labs Offshore, RastaLabs, Zephyr and APTLabs, then the CRTO from Zero-Point Security.",
-      fr: "Les Pro Labs Hack The Box Offshore, RastaLabs, Zephyr et APTLabs, puis le CRTO de Zero-Point Security.",
+    title: {
+      en: "Active Directory and red teaming",
+      fr: "Active Directory et red team",
     },
-  },
-  {
-    start: 2021,
-    title: { en: "CCNA", fr: "CCNA" },
     description: {
-      en: "Where it started: networking, with the Cisco CCNA certification.",
-      fr: "Le point de départ : les réseaux, avec la certification Cisco CCNA.",
+      en: "Completed the Hack The Box Pro Labs Offshore, RastaLabs, Zephyr and APTLabs, each a full corporate network to compromise, then earned the Certified Red Team Operator certificate from Zero-Point Security.",
+      fr: "Réalisation des Pro Labs Hack The Box Offshore, RastaLabs, Zephyr et APTLabs, chacun un réseau d'entreprise complet à compromettre, puis obtention de la certification Certified Red Team Operator de Zero-Point Security.",
     },
   },
   {
     start: 2021,
     end: 2022,
-    title: { en: "Learning the basics", fr: "Apprendre les bases" },
+    title: {
+      en: "Building the foundations",
+      fr: "Construire les bases",
+    },
     description: {
-      en: "TryHackMe, Hack The Box, eLearnSecurity and TCM Security courses.",
-      fr: "TryHackMe, Hack The Box, et des cours d'eLearnSecurity et de TCM Security.",
+      en: "Learned the fundamentals of offensive security on TryHackMe and Hack The Box, alongside courses from eLearnSecurity and TCM Security.",
+      fr: "Apprentissage des fondamentaux de la sécurité offensive sur TryHackMe et Hack The Box, en parallèle de cours d'eLearnSecurity et de TCM Security.",
+    },
+  },
+  {
+    start: 2021,
+    title: {
+      en: "Cisco CCNA",
+      fr: "Cisco CCNA",
+    },
+    description: {
+      en: "Where it all started: networking, with the Cisco Certified Network Associate certificate.",
+      fr: "Le point de départ : les réseaux, avec la certification Cisco Certified Network Associate.",
     },
   },
 ];

@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getDictionary, type Locale } from "@/i18n/config";
+import { localePath } from "@/lib/site";
 import type { TimelineEntry } from "@/content/portfolio";
 
 function range(entry: TimelineEntry, present: string) {
@@ -56,6 +59,15 @@ export function Timeline({ entries, locale }: { entries: TimelineEntry[]; locale
                     <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-fg">{entry.title[locale]}</h3>
                     {entry.place && <p className="mt-0.5 text-sm text-fg-muted">{entry.place}</p>}
                     <p className="mt-3 leading-relaxed text-fg-muted">{entry.description[locale]}</p>
+                    {entry.link && (
+                      <Link
+                        href={localePath(locale, entry.link.path)}
+                        className="group/link mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                      >
+                        {entry.link.label[locale]}
+                        <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover/link:translate-x-0.5" />
+                      </Link>
+                    )}
                   </article>
                 </li>
               );

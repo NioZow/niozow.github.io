@@ -1,7 +1,7 @@
 export const en = {
   meta: {
     description:
-      "Noah (NioZ), pentester at Synacktiv. Notes and write-ups on Active Directory, Windows internals and offensive tooling.",
+      "Noah (NioZ), pentester at Synacktiv. Notes and write-ups on cybersecurity.",
   },
   nav: {
     posts: "~/posts",
@@ -19,10 +19,10 @@ export const en = {
   },
   home: {
     eyebrow: "Welcome to my blog",
-    greeting: "Hi, I'm Noah, aka",
+    greeting: "Hi, I'm",
     mascotAlt: "Tux the penguin wearing a hoodie, smiling",
     tagline:
-      "Pentester at Synacktiv. I write about Active Directory, Windows internals, and the tools I build to understand them.",
+      "Pentester at Synacktiv. I write about cybersecurity and the things I build to understand it.",
     ctaPosts: "Read the posts",
     latestPosts: "Latest posts",
     allPosts: "All posts",
@@ -67,11 +67,10 @@ export const en = {
     setup: "Setup",
     interests: "Interests",
     years: "years",
-    aka: "aka",
     inInfosec: "My infosec journey",
     startedAt: "started at 16",
     intro:
-      "I'm a pentester at Synacktiv, as an apprentice during my cybersecurity engineering degree. I spend most of my time on Active Directory and Windows internals, and I write my own tools to understand how things work. Lately, I've been learning cryptography and blockchain.",
+      "I'm a pentester at Synacktiv, as an apprentice during my cybersecurity engineering degree. I spend my time on offensive security, and I write my own tools to understand how things work. Lately, I've been focusing on cryptography and blockchain.",
     contact: "Get in touch",
     contactText:
       "A question about a post, a correction, or just want to talk security? Email is the best way to reach me.",

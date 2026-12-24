@@ -4,7 +4,7 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     description:
-      "Noah (NioZ), pentesteur chez Synacktiv. Notes et articles sur Active Directory, les internes de Windows et l'outillage offensif.",
+      "Noah (NioZ), pentesteur chez Synacktiv. Notes et articles sur la cybersécurité.",
   },
   nav: {
     posts: "~/posts",
@@ -21,10 +21,10 @@ export const fr: Dictionary = {
   },
   home: {
     eyebrow: "Bienvenue sur mon blog",
-    greeting: "Salut, moi c'est Noah, alias",
+    greeting: "Salut, moi c'est",
     mascotAlt: "Tux le manchot en sweat à capuche, souriant",
     tagline:
-      "Pentesteur chez Synacktiv. J'écris sur Active Directory, les internes de Windows, et les outils que je développe pour les comprendre.",
+      "Pentesteur chez Synacktiv. J'écris sur la cybersécurité et ce que je développe pour la comprendre.",
     ctaPosts: "Lire les posts",
     latestPosts: "Derniers posts",
     allPosts: "Tous les posts",
@@ -69,11 +69,10 @@ export const fr: Dictionary = {
     setup: "Setup",
     interests: "Centres d'intérêt",
     years: "ans",
-    aka: "alias",
     inInfosec: "Mon aventure en infosec",
     startedAt: "commencée à 16 ans",
     intro:
-      "Je suis pentesteur chez Synacktiv, en alternance pendant mon cycle ingénieur en cybersécurité. Je passe la plupart de mon temps sur Active Directory et les internes de Windows, et j'écris mes propres outils pour comprendre comment les choses fonctionnent. En ce moment, j'apprends la cryptographie et la blockchain.",
+      "Je suis pentesteur chez Synacktiv, en alternance pendant mon cycle ingénieur en cybersécurité. Je passe mon temps sur la sécurité offensive, et j'écris mes propres outils pour comprendre comment les choses fonctionnent. En ce moment, je me concentre sur la cryptographie et la blockchain.",
     contact: "Me contacter",
     contactText:
       "Une question sur un article, une correction, ou simplement envie de parler sécurité ? Le plus simple est de m'écrire par e-mail.",

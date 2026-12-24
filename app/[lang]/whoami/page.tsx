@@ -12,6 +12,7 @@ import { ProjectCard } from "@/components/project-card";
 import { Timeline } from "@/components/timeline";
 import { Fastfetch, IdSession } from "@/components/terminal";
 import { Interests } from "@/components/interests";
+import { MorphName } from "@/components/morph-name";
 import { interests } from "@/content/whoami";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/whoami">): Promise<Metadata> {
@@ -49,9 +50,7 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
     <>
       <PageHeader command="whoami" title={
           <>
-            {site.author}{" "}
-            <span className="align-middle font-mono text-[0.4em] font-normal tracking-normal text-fg-subtle">{t.whoami.aka}</span>{" "}
-            {site.name}
+            <MorphName text={site.name} alt={site.author} />
             <span className="text-accent">.</span>
           </>
         } description={t.whoami.intro}>

@@ -58,6 +58,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </span>
               <MorphName
                 text={site.name}
+                alt={site.author}
                 className="mt-1 block font-display text-[clamp(5rem,20vw,11rem)] leading-[0.9] tracking-[-0.04em] text-fg [&>.morph-letter:last-child]:text-accent"
               />
             </h1>
