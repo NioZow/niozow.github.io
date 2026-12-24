@@ -52,9 +52,14 @@ export const en = {
   },
   projects: {
     timeline: "Timeline",
+    featured: "Featured projects",
     publicNote: "These are my public projects; most of what I build stays private.",
     present: "Present",
     projectsShipped: "Projects",
+    links: {
+      live: "Live site",
+      source: "Source code",
+    },
   },
   whoami: {
     title: "whoami",

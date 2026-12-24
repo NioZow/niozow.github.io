@@ -20,14 +20,14 @@ export type TimelineEntry = {
   link?: { path: string; label: Localized };
 };
 
-/** A directory of `~/projects` in the whoami terminal. */
 export type Project = {
-  /** The directory name, as `ls` prints it. */
+  slug: string;
   name: string;
-  /** What `cat <name>/README.md` prints. Leave it out and the project is only listed. */
-  readme?: Localized;
-  /** Source repository: the directory name links to it. */
-  source?: string;
+  year: number;
+  summary: Localized;
+  tags: string[];
+  featured?: boolean;
+  links?: { live?: string; source?: string };
 };
 
 export const timeline: TimelineEntry[] = [
@@ -130,19 +130,27 @@ export const timeline: TimelineEntry[] = [
 
 export const projects: Project[] = [
   {
+    slug: "imperium",
     name: "imperium",
-    readme: {
+    year: 2023,
+    summary: {
       en: "A template for writing position-independent code (PIC) in C, to build shellcode without hand-writing assembly.",
       fr: "Un template pour écrire du code indépendant de la position (PIC) en C, et produire du shellcode sans écrire une seule ligne d'assembleur.",
     },
-    source: "https://github.com/niozow/imperium",
+    tags: ["C", "PIC", "Windows"],
+    featured: true,
+    links: { source: "https://github.com/niozow/imperium" },
   },
   {
+    slug: "bof-collection",
     name: "bof-collection",
-    readme: {
+    year: 2023,
+    summary: {
       en: "Beacon Object Files I wrote for C2 frameworks, mostly to learn how BOFs and the Windows APIs behind them work.",
       fr: "Des Beacon Object Files que j'ai écrits pour des C2, surtout pour comprendre comment marchent les BOF et les API Windows qu'ils utilisent.",
     },
-    source: "https://github.com/niozow/bof-collection",
+    tags: ["C", "BOF", "Windows"],
+    featured: true,
+    links: { source: "https://github.com/niozow/bof-collection" },
   },
 ];

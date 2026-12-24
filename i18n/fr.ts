@@ -54,9 +54,14 @@ export const fr: Dictionary = {
   },
   projects: {
     timeline: "Parcours",
+    featured: "Quelques projets",
     publicNote: "Ce ne sont que mes projets publics : la plupart de ce que je code reste privé.",
     present: "Aujourd'hui",
     projectsShipped: "Projets",
+    links: {
+      live: "Site en ligne",
+      source: "Code source",
+    },
   },
   whoami: {
     title: "whoami",

@@ -1,6 +1,5 @@
 import type { Locale } from "@/i18n/config";
 import type { ReactNode } from "react";
-import { getDictionary } from "@/i18n/config";
 import { fastfetch, id, interests, shell, startedOn } from "@/content/whoami";
 import { projects } from "@/content/portfolio";
 import { buildDay } from "@/lib/format";
@@ -192,11 +191,9 @@ function LsLine({ style, children }: { style: React.CSSProperties; children: Rea
 
 /**
  * The whoami terminal, replayed in a loop: fastfetch prints Tux and the
- * setup, then `ls ~/interests` lists the interests, and the projects get
- * listed and their READMEs read, one command after another.
+ * setup, then `ls ~/interests` lists the interests.
  */
 export function Fastfetch({ locale, postCount }: { locale: Locale; postCount: number }) {
-  const t = getDictionary(locale);
   const computed: { key: string; value: ReactNode }[] = [
     { key: "Uptime", value: <Elapsed since={startedOn} builtOn={buildDay()} locale={locale} format="uptime" /> },
     { key: "Packages", value: `${postCount} (posts), ${projects.length} (projects)` },
@@ -212,22 +209,6 @@ export function Fastfetch({ locale, postCount }: { locale: Locale; postCount: nu
     (name) => name,
     locale,
   );
-  const projectDir = "~/projects";
-  const listing = lsSort(
-    [{ name: "README.md" } as { name: string; source?: string }, ...projects],
-    (entry) => entry.name,
-    locale,
-  );
-  // ~/projects/README.md: the note, then a section per described project,
-  // with a blank line before and after every heading, in the order written.
-  type ReadmeLine = { text: string; heading?: boolean; source?: string };
-  const blank: ReadmeLine = { text: "" };
-  const readme: ReadmeLine[] = [{ text: t.projects.publicNote }];
-  for (const p of projects) {
-    if (!p.readme) continue;
-    readme.push(blank, { text: p.name, heading: true, source: p.source }, blank, { text: p.readme[locale] });
-  }
-
   // Every time is computed here, in the order things print.
   const clock = sessionClock();
   const fetch = clock.command("fastfetch", TYPE_DELAY_MS);
@@ -238,11 +219,6 @@ export function Fastfetch({ locale, postCount }: { locale: Locale; postCount: nu
   const colors = clock.line();
   const lsInterests = clock.command("ls ~/interests");
   const interestsLine = clock.line();
-  const cd = clock.command(`cd ${projectDir}`);
-  const ls = clock.command("ls");
-  const lsLine = clock.line();
-  const cat = clock.command("cat README.md");
-  const readmeTimes = readme.map(() => clock.line());
   const idle = clock.line();
   if (process.env.NODE_ENV !== "production" && clock.end > CYCLE_MS) {
     console.warn(`The whoami terminal session (${clock.end} ms) is longer than one replay cycle (${CYCLE_MS} ms).`);
@@ -293,59 +269,8 @@ export function Fastfetch({ locale, postCount }: { locale: Locale; postCount: nu
           </LsLine>
         </div>
 
-        <Step command={`cd ${projectDir}`} time={cd} />
-
-        <div className="space-y-1">
-          <Step command="ls" path={projectDir} time={ls} />
-          <LsLine style={lsLine}>
-            {listing.map((entry) =>
-              entry.source ? (
-                // Directories, coloured like ls colours them; each opens its repository.
-                <a
-                  key={entry.name}
-                  href={entry.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-accent underline-offset-4 hover:underline"
-                >
-                  {entry.name}
-                </a>
-              ) : (
-                <span key={entry.name} className="text-fg-muted">
-                  {entry.name}
-                </span>
-              ),
-            )}
-          </LsLine>
-        </div>
-
-        <div className="space-y-1">
-          <Step command="cat README.md" path={projectDir} time={cat} />
-          <div className="font-mono text-xs leading-relaxed sm:text-sm">
-            {readme.map((line, i) =>
-              line.heading ? (
-                <p key={i} className="line-in font-semibold text-fg" style={readmeTimes[i]}>
-                  <span className="text-accent"># </span>
-                  {line.source ? (
-                    <a href={line.source} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">
-                      {line.text}
-                    </a>
-                  ) : (
-                    line.text
-                  )}
-                </p>
-              ) : (
-                <p key={i} className="line-in text-fg-muted" style={readmeTimes[i]}>
-                  {/* An empty line keeps its height, like a blank line in the file. */}
-                  {line.text || "\u00a0"}
-                </p>
-              ),
-            )}
-          </div>
-        </div>
-
         <div className="line-in" style={idle}>
-          <Prompt path={projectDir} cursor />
+          <Prompt cursor />
         </div>
       </Replay>
     </TerminalWindow>

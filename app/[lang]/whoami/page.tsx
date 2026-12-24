@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { getPosts } from "@/lib/posts";
 import { projects, timeline } from "@/content/portfolio";
 import { PageHeader, SectionTitle } from "@/components/page-header";
+import { ProjectCard } from "@/components/project-card";
 import { Timeline } from "@/components/timeline";
 import { Fastfetch, IdSession } from "@/components/terminal";
 import { MorphName } from "@/components/morph-name";
@@ -37,6 +38,7 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
     },
     { label: t.projects.projectsShipped, value: projects.length, unit: "+" },
   ];
+  const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.year - a.year);
 
   const links = [
     { href: site.socials.github, label: "GitHub", handle: "@niozow", Icon: FaGithub },
@@ -106,6 +108,16 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
             ))}
           </ul>
         </aside>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <SectionTitle command="ls ~/projects">{t.projects.featured}</SectionTitle>
+        <p className="-mt-4 mb-8 text-fg-muted">{t.projects.publicNote}</p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sortedProjects.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} locale={lang} index={i} />
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
