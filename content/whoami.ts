@@ -47,7 +47,7 @@ export const fastfetch: FetchRow[] = [
   { key: "Editor", value: "Neovim" },
   { key: "Languages", value: "C, Rust, Go, Python, TypeScript, Nix" },
   { key: "Web", value: "React, Next.js, Tailwind CSS" },
-  { key: "Interests", value: { en: "security, AI", fr: "sécurité, IA" } },
+  { key: "Interests", value: { en: "Security, AI", fr: "Sécurité, IA" } },
   { key: "Location", value: "France" },
   { key: "Locale", value: "fr_FR, en_US" },
 ];
