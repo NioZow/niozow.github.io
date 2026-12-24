@@ -6,9 +6,9 @@
 app/
   (root)/            "/" — picks a language and redirects to /en/ or /fr/
   [lang]/            every real page, once per language
-    page.tsx           home
+    page.tsx           home: hero and latest posts
     posts/             post list and post pages (/en/posts/…)
-    whoami/            bio, fastfetch, contact, projects and timeline
+    whoami/            bio, fastfetch, contact, interests, projects and timeline
     feed.xml/          RSS feed per language
   global-not-found.tsx 404 page (English only, like every error page)
   global-error.tsx, [lang]/error.tsx, [lang]/not-found.tsx  other error pages
@@ -20,7 +20,7 @@ components/error-screen.tsx  the look and text of every error page
 content/
   posts/en, posts/fr posts (see writing.md)
   portfolio.ts       timeline and projects
-  whoami.ts          shell prompt, `id` output and the fastfetch card
+  whoami.ts          shell prompt, `id` output, fastfetch card and interests
   external.ts        posts published on other sites
 i18n/
   en.ts, fr.ts       all interface text
@@ -43,11 +43,12 @@ mdx-components.tsx   how markdown elements render
 
 ## whoami and the terminal bits
 
-`/whoami/` is the about page and the portfolio in one. It and the home page print a few fake shell commands, all set in `content/whoami.ts`:
+`/whoami/` is the about page and the portfolio in one. It prints a few fake shell commands, all set in `content/whoami.ts`:
 
 - `shell`: the `noah@nioz` in every prompt.
 - `id`: the uid and groups `id` prints.
-- `fastfetch`: the card's rows, your setup and interests. A value is a plain string, or `{ en, fr }` when it needs translating. `Uptime` (years since your first timeline or project year) and `Packages` (post and project counts) are computed. The WM row is a **placeholder**.
+- `fastfetch`: the card's rows, your setup. A value is a plain string, or `{ en, fr }` when it needs translating. `Uptime` (years since your first timeline or project year) and `Packages` (post and project counts) are computed. The WM row is a **placeholder**.
+- `interests`: the cards of the Interests section. Each has a lucide icon, a title, a description (blank lines split paragraphs) and optional tags. The descriptions are **placeholders**.
 
 The commands shown next to section titles (`ls -t ~/posts`, `history`…) are the `command` props in `app/[lang]/page.tsx` and `app/[lang]/whoami/page.tsx`.
 
@@ -69,7 +70,7 @@ Everything is in `content/portfolio.ts`. The entries there now are **placeholder
 }
 ```
 
-**Projects** appear as cards. `featured: true` ones are also shown on the home page (first three):
+**Projects** appear as cards on the whoami page, `featured: true` ones first:
 
 ```ts
 {
@@ -83,7 +84,7 @@ Everything is in `content/portfolio.ts`. The entries there now are **placeholder
 }
 ```
 
-The stats on the whoami page (years, projects, technologies) are computed from this file.
+The stats on the whoami page (years since your journey in infosec started, project count) are computed from this file.
 
 ## Colors
 

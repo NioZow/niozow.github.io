@@ -8,8 +8,8 @@ export const fr: Dictionary = {
   },
   nav: {
     home: "Accueil",
-    posts: "/posts",
-    whoami: "/whoami",
+    posts: "~/posts",
+    whoami: "$ whoami",
     skipToContent: "Aller au contenu",
     mainNav: "Navigation principale",
   },
@@ -21,7 +21,7 @@ export const fr: Dictionary = {
     label: "Langue",
   },
   home: {
-    eyebrow: "Posts & portfolio",
+    eyebrow: "Bienvenue sur mon blog",
     greeting: "Salut, moi c'est Noah, alias",
     mascotAlt: "Tux le manchot en sweat à capuche, souriant",
     tagline:
@@ -29,9 +29,6 @@ export const fr: Dictionary = {
     ctaPosts: "Lire les posts",
     latestPosts: "Derniers posts",
     allPosts: "Tous les posts",
-    whoami: "Qui suis-je",
-    moreAboutMe: "Le whoami complet",
-    featuredProjects: "Projets choisis",
   },
   posts: {
     title: "Posts",
@@ -47,6 +44,10 @@ export const fr: Dictionary = {
     rss: "Flux RSS",
     copy: "Copier le code",
     copied: "Copié",
+    copyLink: "Copier le lien",
+    linkCopied: "Lien copié",
+    share: "Partager",
+    sharePrompt: "Cet article t'a plu ? Partage-le.",
     originalLanguage: "En anglais",
     untranslatedTitle: "Disponible en anglais uniquement",
     untranslatedNotice: "Cet article n'est pas encore traduit en français : tu lis la version originale, en anglais.",
@@ -56,9 +57,7 @@ export const fr: Dictionary = {
     timeline: "Parcours",
     featured: "Projets phares",
     present: "Aujourd'hui",
-    yearsActive: "Années à construire",
     projectsShipped: "Projets",
-    technologies: "Technologies",
     kinds: {
       work: "Travail",
       project: "Projet",
@@ -73,8 +72,12 @@ export const fr: Dictionary = {
   whoami: {
     title: "whoami",
     description: "Qui je suis, ce sur quoi j'ai travaillé, et comment me contacter.",
-    setup: "Setup & centres d'intérêt",
+    setup: "Setup",
+    interests: "Centres d'intérêt",
     years: "ans",
+    aka: "alias",
+    inInfosec: "Mon aventure en infosec",
+    startedAt: "commencée à 16 ans",
     intro:
       "Bio provisoire. Écris ici quelques phrases sur toi : ce que tu fais, ce qui compte pour toi, ce que tu apprends. À modifier dans i18n/fr.ts.",
     contact: "Me contacter",

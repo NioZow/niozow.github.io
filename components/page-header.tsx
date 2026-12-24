@@ -11,7 +11,7 @@ export function PageHeader({
   eyebrow?: string;
   /** A shell command shown as a prompt above the title, such as `ls -l posts/`. */
   command?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   children?: React.ReactNode;
 }) {
@@ -43,23 +43,25 @@ export function SectionTitle({
 }: {
   children: React.ReactNode;
   action?: React.ReactNode;
-  /** The shell command this section "runs", shown next to the title. */
+  /** The shell command this section "runs", shown above the title. */
   command?: string;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h2 className="flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-fg-muted">
-          <span aria-hidden className="draw-line h-px w-8 bg-accent" />
-          {children}
-        </h2>
+    <div className="relative mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-border pb-4">
+      <div className="min-w-0">
         {command && (
-          <code aria-hidden className="font-mono text-xs text-fg-subtle">
+          <code aria-hidden className="block font-mono text-xs text-fg-subtle">
             <span className="text-accent">$</span> <Typed text={command} delay={250} />
           </code>
         )}
+        <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight font-condensed text-fg sm:text-4xl">
+          {children}
+          <span aria-hidden className="text-accent">.</span>
+        </h2>
       </div>
       {action}
+      {/* Accent segment over the hairline, drawn in as the section scrolls into view. */}
+      <span aria-hidden className="draw-line absolute -bottom-px left-0 h-0.5 w-16 bg-accent" />
     </div>
   );
 }

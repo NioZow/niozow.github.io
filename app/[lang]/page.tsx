@@ -6,14 +6,11 @@ import { getDictionary, isLocale, locales } from "@/i18n/config";
 import { getEntries } from "@/lib/entries";
 import { localePath, site } from "@/lib/site";
 import { alternates } from "@/lib/seo";
-import { projects } from "@/content/portfolio";
 import { PostList } from "@/components/post-list";
-import { ProjectCard } from "@/components/project-card";
 import { SectionTitle } from "@/components/page-header";
 import { SocialLinks } from "@/components/footer";
 import { MorphName } from "@/components/morph-name";
 import { Mascot } from "@/components/mascot";
-import { Fastfetch, IdSession } from "@/components/terminal";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -36,8 +33,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getDictionary(lang);
   const entries = await getEntries(lang);
   const posts = entries.slice(0, 4);
-  const postCount = entries.filter((e) => !e.external).length;
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
 
   return (
     <>
@@ -47,12 +42,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div aria-hidden className="bg-glow pointer-events-none absolute inset-0" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pb-28">
           <div>
-            <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated/70 px-3 py-1 font-mono text-xs text-fg-muted backdrop-blur">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            <p className="animate-fade-up inline-flex items-center overflow-hidden rounded-full border border-border bg-bg-elevated/70 text-xs backdrop-blur">
+              <span className="flex items-center gap-2 border-r border-border bg-accent-soft px-3 py-1 font-mono text-accent">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
+                ~/blog
               </span>
-              {t.home.eyebrow}
+              <span className="px-3 py-1 font-medium tracking-wide text-fg-muted">{t.home.eyebrow}</span>
             </p>
             <h1 className="mt-8">
               <span className="animate-fade-up block font-display text-2xl font-medium tracking-tight text-fg-muted [animation-delay:60ms] sm:text-3xl">
@@ -95,32 +93,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           {t.home.latestPosts}
         </SectionTitle>
         {posts.length ? <PostList entries={posts} locale={lang} /> : <p className="text-fg-muted">{t.posts.empty}</p>}
-      </section>
-
-      {/* Quick whoami */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionTitle command="whoami" action={<MoreLink href={localePath(lang, "whoami")}>{t.home.moreAboutMe}</MoreLink>}>
-          {t.home.whoami}
-        </SectionTitle>
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="space-y-6">
-            <p className="text-lg leading-relaxed text-fg-muted">{t.whoami.intro}</p>
-            <IdSession />
-          </div>
-          <Fastfetch locale={lang} postCount={postCount} uptimeLabel={t.whoami.years} />
-        </div>
-      </section>
-
-      {/* Featured projects */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionTitle command="ls ~/projects" action={<MoreLink href={localePath(lang, "whoami")}>{t.home.moreAboutMe}</MoreLink>}>
-          {t.home.featuredProjects}
-        </SectionTitle>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} locale={lang} index={i} />
-          ))}
-        </div>
       </section>
     </>
   );

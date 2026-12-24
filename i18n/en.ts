@@ -5,8 +5,8 @@ export const en = {
   },
   nav: {
     home: "Home",
-    posts: "/posts",
-    whoami: "/whoami",
+    posts: "~/posts",
+    whoami: "$ whoami",
     skipToContent: "Skip to content",
     mainNav: "Main navigation",
   },
@@ -19,7 +19,7 @@ export const en = {
     label: "Language",
   },
   home: {
-    eyebrow: "Posts & portfolio",
+    eyebrow: "Welcome to my blog",
     greeting: "Hi, I'm Noah, aka",
     mascotAlt: "Tux the penguin wearing a hoodie, smiling",
     tagline:
@@ -27,9 +27,6 @@ export const en = {
     ctaPosts: "Read the posts",
     latestPosts: "Latest posts",
     allPosts: "All posts",
-    whoami: "Who am I",
-    moreAboutMe: "Full whoami",
-    featuredProjects: "Selected work",
   },
   posts: {
     title: "Posts",
@@ -45,6 +42,10 @@ export const en = {
     rss: "RSS feed",
     copy: "Copy code",
     copied: "Copied",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
+    share: "Share",
+    sharePrompt: "Enjoyed this post? Share it.",
     originalLanguage: "In French",
     untranslatedTitle: "Only in French for now",
     untranslatedNotice: "This post hasn't been translated into English yet, so you're reading the original French version.",
@@ -54,9 +55,7 @@ export const en = {
     timeline: "Timeline",
     featured: "Featured projects",
     present: "Present",
-    yearsActive: "Years building",
     projectsShipped: "Projects",
-    technologies: "Technologies",
     kinds: {
       work: "Work",
       project: "Project",
@@ -71,8 +70,12 @@ export const en = {
   whoami: {
     title: "whoami",
     description: "Who I am, what I have worked on, and how to reach me.",
-    setup: "Setup & interests",
+    setup: "Setup",
+    interests: "Interests",
     years: "years",
+    aka: "aka",
+    inInfosec: "My infosec journey",
+    startedAt: "started at 16",
     intro:
       "Placeholder bio. Write a few sentences about yourself here: what you do, what you care about, what you are learning. Edit it in i18n/en.ts.",
     contact: "Get in touch",

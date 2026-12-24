@@ -10,6 +10,7 @@ import { localePath, site } from "@/lib/site";
 import { MASCOT } from "@/lib/assets";
 import { TableOfContents } from "@/components/toc";
 import { CopyLabelsProvider } from "@/components/mdx/copy-labels";
+import { ShareButtons } from "@/components/share";
 
 export const dynamicParams = false;
 
@@ -66,6 +67,8 @@ export default async function PostPage({ params }: PageProps<"/[lang]/posts/[slu
   const untranslated = post.locale !== lang;
   const translated = !untranslated && (await getPostLocales(slug)).includes(other);
   const contentLang = untranslated ? post.locale : undefined;
+  const url = localePath(lang, `posts/${slug}`);
+  const shareLabels = { copyLink: t.posts.copyLink, linkCopied: t.posts.linkCopied, share: t.posts.share };
 
   return (
     <>
@@ -135,6 +138,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/posts/[slu
                   {t.posts.readIn}
                 </Link>
               )}
+              <ShareButtons url={url} title={post.title} labels={shareLabels} className="sm:ml-auto" />
             </div>
           </div>
         </header>
@@ -157,6 +161,10 @@ export default async function PostPage({ params }: PageProps<"/[lang]/posts/[slu
               <CopyLabelsProvider labels={{ copy: t.posts.copy, copied: t.posts.copied }}>
                 <Content />
               </CopyLabelsProvider>
+            </div>
+            <div className="mx-auto mt-14 flex max-w-[70ch] flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-[1.0625rem] md:text-lg lg:mx-0">
+              <p className="font-display text-lg font-semibold tracking-tight text-fg">{t.posts.sharePrompt}</p>
+              <ShareButtons url={url} title={post.title} labels={shareLabels} />
             </div>
           </div>
           <aside className="hidden lg:block">
