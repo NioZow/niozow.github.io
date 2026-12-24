@@ -69,25 +69,25 @@ export const interests: Interest[] = [
     title: { en: "Active Directory", fr: "Active Directory" },
     description: {
       en: "Kerberos, delegation, ADCS, trusts, and the attack paths that connect them.",
-      fr: "Kerberos, la délégation, ADCS, les relations d'approbation, et les chemins d'attaque qui les relient.",
+      fr: "Kerberos, la délégation, ADCS, les trusts, et tous les chemins d'attaque qui les relient.",
     },
     tags: ["Kerberos", "NTLM", "ADCS", "BloodHound"],
   },
   {
     icon: Cpu,
-    title: { en: "Windows internals", fr: "Fonctionnement interne de Windows" },
+    title: { en: "Windows internals", fr: "Windows internals" },
     description: {
       en: "How Windows decides who can do what, through tokens, privileges and access checks, and how EDRs monitor all of it.",
-      fr: "Comment Windows décide qui peut faire quoi, à travers les jetons, les privilèges et les contrôles d'accès, et comment les EDR surveillent tout cela.",
+      fr: "Comment Windows décide qui a le droit de faire quoi (tokens, privilèges, contrôles d'accès), et comment les EDR surveillent tout ça.",
     },
     tags: ["NT API", "Tokens", "Privileges", "EDR"],
   },
   {
     icon: Bug,
-    title: { en: "Malware development", fr: "Développement de malware" },
+    title: { en: "Malware development", fr: "Développement de malwares" },
     description: {
       en: "Writing offensive tooling to understand how it works: C2s, loaders, BOFs, position-independent code.",
-      fr: "Écrire des outils offensifs pour comprendre leur fonctionnement : C2, loaders, BOF, code indépendant de la position.",
+      fr: "Coder mes propres outils offensifs pour comprendre comment ils marchent : C2, loaders, BOF, code indépendant de la position.",
     },
     tags: ["C", "BOF", "PIC", "C2"],
   },
@@ -96,7 +96,7 @@ export const interests: Interest[] = [
     title: { en: "Cryptography and blockchain", fr: "Cryptographie et blockchain" },
     description: {
       en: "The maths behind cryptography, and the blockchain technologies built on it.",
-      fr: "Les mathématiques derrière la cryptographie, et les technologies blockchain qui reposent dessus.",
+      fr: "Les maths derrière la cryptographie, et les blockchains construites dessus.",
     },
     tags: ["Cryptography", "Blockchain"],
   },
