@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MASCOT } from "@/lib/assets";
 import { site } from "@/lib/site";
+import { MissingPath } from "./missing-path";
 import { Typed } from "./typed";
 
 /** Error pages are in English only, whatever the language of the page that failed. */
@@ -9,8 +10,6 @@ export const errorText = {
     code: "404",
     title: "Page not found",
     text: "The page you are looking for does not exist or has moved.",
-    command: "cd ./this-page",
-    output: "cd: no such file or directory: ./this-page",
   },
   error: {
     code: "500",
@@ -54,9 +53,17 @@ export function ErrorScreen({
       <div className="relative w-full max-w-xl text-center">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">{site.name}</p>
         <p aria-hidden className="mt-4 font-mono text-sm text-fg-muted">
-          <span className="text-accent">$</span> <Typed text={t.command} delay={200} />
-          <br />
-          <span className="animate-fade-up inline-block text-fg-subtle [animation-delay:1000ms]">{t.output}</span>
+          {kind === "notFound" ? (
+            <MissingPath />
+          ) : (
+            <>
+              <span className="text-accent">$</span> <Typed text={errorText.error.command} delay={200} />
+              <br />
+              <span className="animate-fade-up inline-block text-fg-subtle [animation-delay:1000ms]">
+                {errorText.error.output}
+              </span>
+            </>
+          )}
         </p>
         <div aria-hidden className="mt-6 flex items-center justify-center gap-2 sm:gap-4">
           <span className="text-gradient font-display text-8xl font-extrabold tracking-tighter sm:text-9xl">{first}</span>

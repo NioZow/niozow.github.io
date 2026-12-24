@@ -13,7 +13,9 @@ import { Timeline } from "@/components/timeline";
 import { Fastfetch, IdSession } from "@/components/terminal";
 import { Interests } from "@/components/interests";
 import { MorphName } from "@/components/morph-name";
-import { interests } from "@/content/whoami";
+import { interests, startedOn } from "@/content/whoami";
+import { buildDay } from "@/lib/format";
+import { Elapsed } from "@/components/elapsed";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/whoami">): Promise<Metadata> {
   const { lang } = await params;
@@ -28,11 +30,10 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
   const t = getDictionary(lang);
   const postCount = (await getPosts(lang)).length;
 
-  const firstYear = Math.min(...timeline.map((e) => e.start), ...projects.map((p) => p.year));
   const stats = [
     {
       label: t.whoami.inInfosec,
-      value: new Date().getUTCFullYear() - firstYear + 1,
+      value: <Elapsed since={startedOn} builtOn={buildDay()} locale={lang} format="years" />,
       unit: t.whoami.years,
       note: t.whoami.startedAt,
     },
@@ -82,7 +83,7 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
       <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0">
           <SectionTitle command="fastfetch">{t.whoami.setup}</SectionTitle>
-          <Fastfetch locale={lang} postCount={postCount} uptimeLabel={t.whoami.years} />
+          <Fastfetch locale={lang} postCount={postCount} />
         </div>
         <aside id="contact">
           <SectionTitle command={`finger ${site.author.toLowerCase()}`}>{t.whoami.contact}</SectionTitle>

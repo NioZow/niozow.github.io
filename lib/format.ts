@@ -18,3 +18,6 @@ export function formatDate(
     day: "numeric",
   }).format(parseDate(date));
 }
+
+/** Today as a day number since the epoch, for `Elapsed`'s `builtOn`. Called at build time on the server. */
+export const buildDay = () => Math.floor(Date.now() / 86_400_000);

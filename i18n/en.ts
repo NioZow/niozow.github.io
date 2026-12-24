@@ -70,7 +70,7 @@ export const en = {
     inInfosec: "My infosec journey",
     startedAt: "started at 16",
     intro:
-      "I'm a pentester at Synacktiv, as an apprentice during my cybersecurity engineering degree. I spend my time on offensive security, and I write my own tools to understand how things work. Lately, I've been focusing on cryptography and blockchain.",
+      "I'm a pentester at Synacktiv, where I work as an apprentice alongside my cybersecurity engineering degree. I spend my time on offensive security, and I write my own tools to understand how things work. Lately, I've been focusing on cryptography and blockchain.",
     contact: "Get in touch",
     contactText:
       "A question about a post, a correction, or just want to talk security? Email is the best way to reach me.",

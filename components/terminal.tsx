@@ -1,6 +1,9 @@
 import type { Locale } from "@/i18n/config";
-import { fastfetch, id, shell } from "@/content/whoami";
-import { projects, timeline } from "@/content/portfolio";
+import type { ReactNode } from "react";
+import { fastfetch, id, shell, startedOn } from "@/content/whoami";
+import { projects } from "@/content/portfolio";
+import { buildDay } from "@/lib/format";
+import { Elapsed } from "./elapsed";
 import { LINE_MS, typedAt } from "@/lib/typing";
 import { Mascot } from "./mascot";
 import { Replay, Typed } from "./typed";
@@ -135,22 +138,15 @@ export function IdSession({ delay = 150, className = "" }: { delay?: number; cla
  * A fastfetch run, replayed in a loop: the command types, then Tux and the
  * setup and interests print line by line.
  */
-export function Fastfetch({
-  locale,
-  postCount,
-  uptimeLabel,
-}: {
-  locale: Locale;
-  postCount: number;
-  /** "years" in the page's language. */
-  uptimeLabel: string;
-}) {
-  const firstYear = Math.min(...timeline.map((e) => e.start), ...projects.map((p) => p.year));
-  const rows = [
-    ...fastfetch.map((row) => ({ key: row.key, value: typeof row.value === "string" ? row.value : row.value[locale] })),
-    { key: "Uptime", value: `${new Date().getUTCFullYear() - firstYear + 1} ${uptimeLabel}` },
+export function Fastfetch({ locale, postCount }: { locale: Locale; postCount: number }) {
+  const computed: { key: string; value: ReactNode }[] = [
+    { key: "Uptime", value: <Elapsed since={startedOn} builtOn={buildDay()} locale={locale} format="uptime" /> },
     { key: "Packages", value: `${postCount} (posts), ${projects.length} (projects)` },
   ];
+  const rows = fastfetch.flatMap((row) => {
+    const value = typeof row.value === "string" ? row.value : row.value[locale];
+    return row.key === "Kernel" ? [{ key: row.key, value }, ...computed] : [{ key: row.key, value }];
+  });
   const login = `${shell.user}@${shell.host}`;
 
   // Output starts once the command is typed; line i prints LINE_MS after line i - 1.

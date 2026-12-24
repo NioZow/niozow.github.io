@@ -39,8 +39,8 @@ export const timeline: TimelineEntry[] = [
     },
     place: "Synacktiv",
     description: {
-      en: "Published research on Windows privileges that bypass ACL checks, and on mapping the privilege escalation paths they open with BloodHound.",
-      fr: "Publication d'une recherche sur les privilèges Windows qui contournent les vérifications d'ACL, et sur la cartographie des chemins d'élévation qu'ils ouvrent avec BloodHound.",
+      en: "Published research on Windows privileges that bypass ACL checks, and on mapping the escalation paths they open in BloodHound.",
+      fr: "Publication d'une recherche sur les privilèges Windows qui contournent les vérifications d'ACL, et sur la cartographie des chemins d'élévation qu'ils ouvrent dans BloodHound.",
     },
   },
   {
@@ -64,8 +64,8 @@ export const timeline: TimelineEntry[] = [
     },
     place: "Synacktiv",
     description: {
-      en: "Joined Synacktiv in September 2024, right after my preparatory cycle. Most of my time goes into penetration tests for clients, and I also do research from time to time. Some of it ends up on this blog.",
-      fr: "Arrivé chez Synacktiv en septembre 2024, juste après mon cycle préparatoire. L'essentiel de mon temps va aux tests d'intrusion pour des clients, et je fais aussi de la recherche de temps en temps. Une partie finit sur ce blog.",
+      en: "Joined Synacktiv in September 2024, right after my preparatory classes. I spend most of my time on penetration tests for clients, and I also do research from time to time, some of which ends up on this blog.",
+      fr: "Arrivé chez Synacktiv en septembre 2024, juste après mon cycle préparatoire. Je consacre l'essentiel de mon temps aux tests d'intrusion pour des clients, et je fais aussi de la recherche de temps en temps, dont une partie est publiée sur ce blog.",
     },
     link: { path: "posts", label: { en: "Read the posts", fr: "Lire les articles" } },
   },
@@ -73,11 +73,11 @@ export const timeline: TimelineEntry[] = [
     start: 2024,
     title: {
       en: "Windows internals",
-      fr: "Internes de Windows",
+      fr: "Fonctionnement interne de Windows",
     },
     description: {
-      en: "Studied the Windows security model and how EDRs observe the system, through Windows Security Internals by James Forshaw and Evading EDR by Matt Hand.",
-      fr: "Étude du modèle de sécurité de Windows et de la façon dont les EDR observent le système, avec Windows Security Internals de James Forshaw et Evading EDR de Matt Hand.",
+      en: "Studied the Windows security model and how EDRs monitor the system, by reading James Forshaw's Windows Security Internals and Matt Hand's Evading EDR.",
+      fr: "Étude du modèle de sécurité de Windows et de la façon dont les EDR surveillent le système, à travers les livres Windows Security Internals de James Forshaw et Evading EDR de Matt Hand.",
     },
   },
   {
@@ -87,8 +87,8 @@ export const timeline: TimelineEntry[] = [
       fr: "Développement de malware",
     },
     description: {
-      en: "Followed the MalDev Academy course, then wrote my own tooling to understand it from the inside: a command-and-control framework, loaders, Beacon Object Files and a position-independent code template. The last two are public on GitHub.",
-      fr: "Suivi du cours de MalDev Academy, puis écriture de mes propres outils pour les comprendre de l'intérieur : un framework de command and control, des loaders, des Beacon Object Files et un template de code indépendant de la position. Les deux derniers sont publics sur GitHub.",
+      en: "Took the MalDev Academy course, then wrote my own tools to see how they work from the inside: a command-and-control (C2) framework, loaders, Beacon Object Files (BOFs) and a template for position-independent code. The last two are public on GitHub.",
+      fr: "Suivi du cours de MalDev Academy, puis écriture de mes propres outils pour voir comment ils fonctionnent de l'intérieur : un framework de command and control (C2), des loaders, des Beacon Object Files et un template de code indépendant de la position. Les deux derniers sont publics sur GitHub.",
     },
   },
   {
@@ -99,8 +99,8 @@ export const timeline: TimelineEntry[] = [
       fr: "Active Directory et red team",
     },
     description: {
-      en: "Completed the Hack The Box Pro Labs Offshore, RastaLabs, Zephyr and APTLabs, each a full corporate network to compromise, then earned the Certified Red Team Operator certificate from Zero-Point Security.",
-      fr: "Réalisation des Pro Labs Hack The Box Offshore, RastaLabs, Zephyr et APTLabs, chacun un réseau d'entreprise complet à compromettre, puis obtention de la certification Certified Red Team Operator de Zero-Point Security.",
+      en: "Completed four Hack The Box Pro Labs (Offshore, RastaLabs, Zephyr and APTLabs), each a full corporate network to compromise from start to finish. Then earned the Certified Red Team Operator certification from Zero-Point Security.",
+      fr: "Réalisation de quatre Pro Labs Hack The Box (Offshore, RastaLabs, Zephyr et APTLabs), chacun un réseau d'entreprise complet à compromettre de bout en bout, puis obtention de la certification Certified Red Team Operator de Zero-Point Security.",
     },
   },
   {
@@ -122,8 +122,8 @@ export const timeline: TimelineEntry[] = [
       fr: "Cisco CCNA",
     },
     description: {
-      en: "Where it all started: networking, with the Cisco Certified Network Associate certificate.",
-      fr: "Le point de départ : les réseaux, avec la certification Cisco Certified Network Associate.",
+      en: "Where it all started: learning networking and earning the Cisco Certified Network Associate (CCNA) certification.",
+      fr: "Le point de départ : l'apprentissage des réseaux et la certification Cisco Certified Network Associate (CCNA).",
     },
   },
 ];
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     year: 2023,
     summary: {
       en: "A template for writing position-independent code (PIC) in C, to build shellcode without hand-writing assembly.",
-      fr: "Un template pour écrire du code indépendant de la position (PIC) en C, pour produire du shellcode sans écrire l'assembleur à la main.",
+      fr: "Un template pour écrire du code indépendant de la position (PIC) en C, pour produire du shellcode sans écrire d'assembleur à la main.",
     },
     tags: ["C", "PIC", "Windows"],
     featured: true,
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     year: 2023,
     summary: {
       en: "Beacon Object Files I wrote for C2 frameworks, mostly to learn how BOFs and the Windows APIs behind them work.",
-      fr: "Des Beacon Object Files écrits pour des frameworks de C2, surtout pour apprendre comment fonctionnent les BOF et les API Windows derrière.",
+      fr: "Des Beacon Object Files écrits pour des frameworks de C2, surtout pour apprendre comment fonctionnent les BOF et les API Windows sur lesquelles ils reposent.",
     },
     tags: ["C", "BOF", "Windows"],
     featured: true,

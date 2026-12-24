@@ -29,17 +29,27 @@ export type FetchRow = {
   value: string | Localized;
 };
 
+/** When it started: the first day in security. Uptime and years in the field count from here. */
+export const startedOn = "2021-06-01";
+
 /**
- * The fastfetch card: your setup. Interests have their own section, below. `Uptime` and
- * `Packages` are computed and added by the component.
+ * The fastfetch card. Interests have their own section, below. `Uptime` and
+ * `Packages` are computed by the component and printed right after `Kernel`,
+ * where fastfetch puts them.
  */
 export const fastfetch: FetchRow[] = [
   { key: "OS", value: "NixOS" },
+  { key: "Host", value: "Synacktiv" },
   { key: "Kernel", value: "Linux" },
   { key: "WM", value: "Hyprland" },
   { key: "Shell", value: "zsh + starship" },
   { key: "Terminal", value: "Ghostty" },
   { key: "Editor", value: "Neovim" },
+  { key: "Languages", value: "C, Rust, Go, Python, TypeScript, Nix" },
+  { key: "Web", value: "React, Next.js, Tailwind CSS" },
+  { key: "Interests", value: { en: "security, AI", fr: "sécurité, IA" } },
+  { key: "Location", value: "France" },
+  { key: "Locale", value: "fr_FR, en_US" },
 ];
 
 export type Interest = {
@@ -65,10 +75,10 @@ export const interests: Interest[] = [
   },
   {
     icon: Cpu,
-    title: { en: "Windows internals", fr: "Internes de Windows" },
+    title: { en: "Windows internals", fr: "Fonctionnement interne de Windows" },
     description: {
-      en: "How Windows decides who can do what: tokens, privileges, access checks. And how EDRs watch all of it.",
-      fr: "Comment Windows décide qui peut faire quoi : jetons, privilèges, contrôles d'accès. Et comment les EDR surveillent tout ça.",
+      en: "How Windows decides who can do what, through tokens, privileges and access checks, and how EDRs monitor all of it.",
+      fr: "Comment Windows décide qui peut faire quoi, à travers les jetons, les privilèges et les contrôles d'accès, et comment les EDR surveillent tout cela.",
     },
     tags: ["NT API", "Tokens", "Privileges", "EDR"],
   },
