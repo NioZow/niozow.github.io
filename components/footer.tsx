@@ -36,7 +36,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="mt-24 border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
-          © {year} {site.author} · {site.name}. {t.footer.rights}
+          © {year} {site.name}. {t.footer.rights}
         </p>
         <div className="flex items-center gap-1">
           <SocialLinks />
