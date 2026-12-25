@@ -84,7 +84,7 @@ Everything is in `content/portfolio.ts`. The entries there now are **placeholder
 }
 ```
 
-The stats on the whoami page (years since your journey in infosec started, project count) are computed from this file.
+The whoami page's years-in-infosec stat is computed from this file.
 
 ## Colors
 

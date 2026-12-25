@@ -36,7 +36,6 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
       unit: t.whoami.years,
       note: t.whoami.startedAt,
     },
-    { label: t.projects.projectsShipped, value: projects.length, unit: "+" },
   ];
   const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.year - a.year);
 
@@ -58,13 +57,13 @@ export default async function WhoamiPage({ params }: PageProps<"/[lang]/whoami">
           {/* `id` types after `whoami`, then its output appears. */}
           <IdSession delay={800} />
         </div>
-        <dl className="animate-fade-up mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border [animation-delay:220ms]">
+        <dl className="animate-fade-up mt-10 grid max-w-[18rem] gap-px overflow-hidden rounded-2xl border border-border bg-border [animation-delay:220ms]">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col bg-bg-elevated/90 px-4 py-5 backdrop-blur sm:px-6">
               <dt className="text-xs font-medium uppercase tracking-[0.14em] text-fg-subtle">{s.label}</dt>
               <dd className="mt-2 flex items-baseline gap-2 font-mono text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
                 {s.value}
-                <span className={s.unit === "+" ? "-ml-2 text-accent" : "font-display text-lg font-medium tracking-normal text-accent sm:text-xl"}>
+                <span className="font-display text-lg font-medium tracking-normal text-accent sm:text-xl">
                   {s.unit}
                 </span>
               </dd>

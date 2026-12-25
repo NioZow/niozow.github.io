@@ -130,6 +130,18 @@ export const timeline: TimelineEntry[] = [
 
 export const projects: Project[] = [
   {
+    slug: "thehackerlibrary",
+    name: "thehackerlibrary",
+    year: 2024,
+    summary: {
+      en: "I was reading a lot of blog posts and wanted one place to keep them all, so I built a library that indexes them and tracks what I've read.",
+      fr: "Je lisais énormément d'articles de blog et je voulais un endroit pour tous les garder. J'ai donc fait une bibliothèque qui les indexe et garde une trace de ce que j'ai lu.",
+    },
+    tags: ["TypeScript", "Next.js", "Prisma"],
+    featured: true,
+    links: { live: "https://thehackerlibrary.nioz.fr", source: "https://github.com/niozow/thehackerlibrary" },
+  },
+  {
     slug: "imperium",
     name: "imperium",
     year: 2023,
