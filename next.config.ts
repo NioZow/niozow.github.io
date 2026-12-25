@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // Dev only: lets the dev server be opened from this machine's LAN address, not just
+  // localhost. Without it the browser's dev requests are blocked and the page never hydrates.
+  allowedDevOrigins: ["10.201.0.151"],
   // Two root layouts ((root) and [lang]) mean the 404 page needs its own document.
   experimental: {
     globalNotFound: true,
